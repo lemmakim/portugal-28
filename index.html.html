@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro Portugal - 07 a 16 de Fevereiro de 2028</title>
+<style>
+  :root { --primary: #0f4c81; --accent: #c8102e; --bg: #f4f6f9; --card: #ffffff; --text: #222; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.55; }
+  header { background: linear-gradient(135deg, var(--primary), #1b6ca8); color: #fff; padding: 24px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: #fff; padding: 12px; position: sticky; top: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 10; }
+  nav button { border: 1px solid #d0d7de; background: #fff; color: var(--primary); padding: 8px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+  nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  main { max-width: 960px; margin: 20px auto; padding: 0 16px 60px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .card { background: var(--card); border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid #e6ecf2; padding-bottom: 8px; font-size: 1.25rem; }
+  h3 { margin: 0 0 8px; color: #111; font-size: 1.1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #e6ecf2; text-align: left; }
+  th { background: #f0f4f8; color: var(--primary); }
+  .total-row { font-weight: bold; background: #e8f1fa; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+  .sol { background: #fff4d6; color: #8a5300; }
+  .chuva { background: #e0f0ff; color: #004c99; }
+  .food { background: #eaf7ed; color: #146c2e; }
+  .city-tag { background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  a.btn { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+  a.btn.map { background: #2e7d32; }
+  a.link { color: var(--primary); font-weight: 600; text-decoration: none; }
+  a.link:hover { text-decoration: underline; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .check-item input { transform: scale(1.25); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇵🇹 Roteiro Portugal — 07 a 16 de Fevereiro de 2028</h1>
+  <p>Belo Horizonte (CNF) → Lisboa • Coimbra • Porto | 2 Adultos | Quarto Casal 3★ | Mala de Bordo</p>
+</header>
+
+<nav>
+  <button class="active" onclick="openTab('orcamento', this)">💰 Orçamento</button>
+  <button onclick="openTab('hoteis', this)">🏨 Hotéis (3 Cidades)</button>
+  <button onclick="openTab('roteiro', this)">🗓️ Roteiro 10 Dias</button>
+  <button onclick="openTab('mapas', this)">🗺️ Mapas</button>
+  <button onclick="openTab('checklist', this)">✅ Checklist</button>
+  <button onclick="openTab('transporte', this)">🚇 Transporte</button>
+  <button onclick="openTab('dicas', this)">💡 Dicas Essenciais</button>
+  <button onclick="openTab('poupanca', this)">🐖 Poupança</button>
+</nav>
+
+
+<main>
+  <!-- ABA 1: ORÇAMENTO -->
+  <section id="orcamento" class="tab active">
+    <div class="card">
+      <h2>Resumo Financeiro — Projeção Fevereiro 2028 (Baixa Temporada)</h2>
+      <p style="font-size:0.9rem; color:#2e7d32; background:#eaf7ed; padding:8px 12px; border-radius:6px;"><strong>✅ Vantagem no Calendário 2028:</strong> O Carnaval de 2028 será em 29 de fevereiro. Viajando de 07 a 16/02 (terça a quinta), você aproveita a baixa temporada pura antes da alta de feriado.</p>
+      <table>
+        <thead>
+          <tr><th>Categoria</th><th>Detalhamento (Previsão 2028)</th><th>Por Pessoa</th><th>Total (Casal)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Passagens Aéreas</strong></td><td>CNF – LIS ida/volta somente mala de bordo (conexão vs. direto TAP)</td><td>R$ 5.350 – 6.500</td><td>R$ 10.700 – 13.000</td></tr>
+          <tr><td><strong>Hospedagem (9 noites)</strong></td><td>Hotéis 3★ econômicos e seguros (4 Lisboa, 2 Coimbra, 3 Porto)</td><td>R$ 1.450</td><td>R$ 2.900</td></tr>
+          <tr><td><strong>Taxas Turísticas</strong></td><td>Pagas no check-in em Lisboa, Coimbra e Porto</td><td>R$ 200</td><td>R$ 400</td></tr>
+          <tr><td><strong>Trens Intermunicipais</strong></td><td>Lisboa → Coimbra → Porto → Lisboa (tarifa cheia CP)*</td><td>R$ 605</td><td>R$ 1.210</td></tr>
+          <tr><td><strong>Alimentação e Metrô</strong></td><td>Média de € 50/dia por pessoa (corrigida para 2028)</td><td>R$ 3.400</td><td>R$ 6.800</td></tr>
+          <tr><td><strong>Passeios e Ingressos</strong></td><td>Média de € 20/dia por pessoa (corrigida para 2028)</td><td>R$ 1.360</td><td>R$ 2.720</td></tr>
+          <tr><td><strong>Seguro Viagem</strong></td><td>Cobertura mínima € 30.000 (Tratado de Schengen - 10 dias)</td><td>R$ 295</td><td>R$ 590</td></tr>
+          <tr class="total-row"><td colspan="2">TOTAL ESTIMADO DA VIAGEM (2028)</td><td>R$ 12.660 – 13.810</td><td>R$ 25.320 – 27.620</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem; color:#555; margin-top:10px;">*Comprando o <strong>Bilhete Promo</strong> no site da <a class="link" href="https://cp.pt" target="_blank">Comboios de Portugal (CP)</a> com mais de 8 dias de antecedência, o gasto com trens cai para ~R$ 420 a R$ 490 no total do casal.</p>
+    </div>
+  </section>
+
+    <!-- ABA 2: HOTÉIS -->
+  <section id="hoteis" class="tab">
+    <div class="card">
+      <span class="city-tag">Cidade 1: Lisboa • 4 Noites (08/02 a 12/02/2028)</span>
+      <h3 style="margin-top:8px;">1. Next Level Premium Hotels Lisbon (4,6 ★)</h3>
+      <p><strong>Diária estimada (2028):</strong> ~R$ 348 (Total 4 noites: ~R$ 1.392)</p>
+      <p><strong>Localização e Segurança:</strong> Rua do Conde de Redondo, 16 (Lisboa). Rua plana, iluminada e segura à noite, a 5 minutos a pé da Av. da Liberdade e das estações de metrô Picoas e Marquês de Pombal.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://nextlevelhotels.pt" target="_blank">🌐 Site Oficial do Hotel</a>
+        <a class="btn map mapa-link" data-local="Next Level Premium Hotels Lisbon Rua do Conde de Redondo 16 Lisboa" href="#">📍 Abrir no Google Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="city-tag">Cidade 2: Coimbra • 2 Noites (12/02 a 14/02/2028)</span>
+      <h3 style="margin-top:8px;">2. ZERO Box Lodge Coimbra (4,5 ★)</h3>
+      <p><strong>Diária estimada (2028):</strong> ~R$ 330 (Total 2 noites: ~R$ 660)</p>
+      <p><strong>Localização e Segurança:</strong> Av. Emídio Navarro, 45 (Coimbra). Terreno plano na Baixa, em frente ao Rio Mondego, ideal para deslocar com mala de bordo e colado aos pontos de ônibus e estação central.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://thevolumes.pt" target="_blank">🌐 Site Oficial do Hotel</a>
+        <a class="btn map mapa-link" data-local="ZERO Box Lodge Coimbra Av. Emidio Navarro 45 Coimbra" href="#">📍 Abrir no Google Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="city-tag">Cidade 3: Porto • 3 Noites (14/02 a 17/02/2028*)</span>
+      <h3 style="margin-top:8px;">3. B&B HOTEL Porto Centro Massarelos (4,3 ★)</h3>
+      <p><strong>Diária estimada (2028):</strong> ~R$ 283 (Total 3 noites: ~R$ 848 | *2 noites se voo sair dia 16 à noite: ~R$ 566)</p>
+      <p><strong>Localização e Segurança:</strong> Rua da Paz, 163 (Porto). Hotel novo em bairro residencial seguro, a 7 minutos a pé da estação de metrô Carolina Michaelis.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://hotel-bb.com" target="_blank">🌐 Site Oficial do Hotel</a>
+        <a class="btn map mapa-link" data-local="B&B HOTEL Porto Centro Massarelos Rua da Paz 163 Porto" href="#">📍 Abrir no Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABA 3: ROTEIRO 10 DIAS (PARTE 1: DIAS 1 A 5 COM TODOS OS MAPAS) -->
+  <section id="roteiro" class="tab">
+    <div class="card">
+      <h3>Dia 1 (07/02 — Segunda) — Embarque em Belo Horizonte</h3>
+      <p>Voo noturno de Confins (<a class="link mapa-link" data-local="Aeroporto Internacional de Belo Horizonte Confins" href="#">Mapa CNF</a>) para Lisboa (<a class="link mapa-link" data-local="Aeroporto Humberto Delgado Lisboa" href="#">Mapa LIS</a>). Leve casaco corta-vento impermeável e cachecol na mochila pessoal.</p>
+    </div>
+
+    <div class="card">
+      <h3>Dia 2 (08/02 — Terça) — Lisboa: Baixa, Chiado e Tejo</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Praça do Comércio</strong> (<a class="link mapa-link" data-local="Praca do Comercio Lisboa" href="#">Mapa</a>), <strong>Rua Augusta</strong> (<a class="link mapa-link" data-local="Rua Augusta Lisboa" href="#">Mapa</a>), <strong>Jardim da Estrela</strong> (<a class="link mapa-link" data-local="Jardim da Estrela Lisboa" href="#">Mapa</a>) e balsa em <strong>Cacilhas</strong> (<a class="link mapa-link" data-local="Terminal Fluvial de Cacilhas" href="#">Mapa</a>) até o <strong>Cristo Rei</strong> (<a class="link mapa-link" data-local="Santuario Nacional de Cristo Rei Almada" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Convento do Carmo</strong> (<a class="link mapa-link" data-local="Convento do Carmo Lisboa" href="#">Mapa</a>), loja-museu <a class="link" href="https://avidaportuguesa.com" target="_blank">A Vida Portuguesa</a> (<a class="link mapa-link" data-local="A Vida Portuguesa Largo do Intendente Lisboa" href="#">Mapa</a>) e <strong>Armazéns do Chiado</strong> (<a class="link mapa-link" data-local="Armazens do Chiado Lisboa" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Café:</strong> ☀️ <a class="link" href="https://hyggekaffe.pt" target="_blank">Hygge Kaffe</a> (<a class="link mapa-link" data-local="Hygge Kaffe Rua Tomas Ribeiro 95B Lisboa" href="#">Mapa</a>) | 🌧️ <a class="link" href="https://eatbu.com" target="_blank">Pastelaria Camões</a> (<a class="link mapa-link" data-local="Pastelaria Camoes Lisboa" href="#">Mapa</a>)<br>
+        <strong>Almoço:</strong> ☀️ <a class="link" href="https://instagram.com" target="_blank">Pata Negra</a> (<a class="link mapa-link" data-local="Pata Negra Lisboa" href="#">Mapa</a>) | 🌧️ <a class="link" href="https://umarella.org" target="_blank">Floresta das Escadinhas</a> (<a class="link mapa-link" data-local="Floresta das Escadinhas Lisboa" href="#">Mapa</a>)<br>
+        <strong>Jantar:</strong> <strong>Time Out Market</strong> (<a class="link mapa-link" data-local="Time Out Market Lisboa" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 3 (09/02 — Quarta) — Lisboa: Belém, Benfica e Alcântara</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Padrão dos Descobrimentos</strong> (<a class="link mapa-link" data-local="Padrao dos Descobrimentos Lisboa" href="#">Mapa</a>), <strong>Torre de Belém</strong> (<a class="link mapa-link" data-local="Torre de Belem Lisboa" href="#">Mapa</a>) e <strong>Doca de Belém</strong> para passeio de veleiro (<a class="link mapa-link" data-local="Doca de Belem Lisboa" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Mosteiro dos Jerónimos</strong> (<a class="link mapa-link" data-local="Mosteiro dos Jeronimos Lisboa" href="#">Mapa</a>), <strong>Palácio Marquês de Fronteira</strong> (<a class="link mapa-link" data-local="Palacio dos Marqueses de Fronteira Lisboa" href="#">Mapa</a>) e <strong>LX Factory</strong> (<a class="link mapa-link" data-local="LX Factory Lisboa" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Café:</strong> <a class="link" href="https://pasteisdebelem.pt" target="_blank">Pastéis de Belém</a> (<a class="link mapa-link" data-local="Pasteis de Belem Lisboa" href="#">Mapa</a>) | <strong>Jantar:</strong> ☀️ <a class="link" href="http://antueurope.com" target="_blank">Antù Alfama</a> (<a class="link mapa-link" data-local="Antu Alfama Lisboa" href="#">Mapa</a>) ou 🌧️ A Nossa Casa (<a class="link mapa-link" data-local="A Nossa Casa Rua da Atalaia 31 Lisboa" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 4 (10/02 — Quinta) — Lisboa: Colinas, Arte Urbana e Alfama</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Miradouro da Senhora do Monte</strong> (<a class="link mapa-link" data-local="Miradouro da Senhora do Monte Lisboa" href="#">Mapa</a>), <strong>Miradouro de Santa Luzia</strong> (<a class="link mapa-link" data-local="Miradouro de Santa Luzia Lisboa" href="#">Mapa</a>) e <strong>Castelo de São Jorge</strong> (<a class="link mapa-link" data-local="Castelo de Sao Jorge Lisboa" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Museu Nacional do Azulejo</strong> (<a class="link mapa-link" data-local="Museu Nacional do Azulejo Lisboa" href="#">Mapa</a>), <strong>Sé de Lisboa</strong> (<a class="link mapa-link" data-local="Se de Lisboa" href="#">Mapa</a>) e <strong>Panteão Nacional</strong> (<a class="link mapa-link" data-local="Panteao Nacional Lisboa" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Jantar:</strong> 🌧️ <a class="link" href="https://mariacatita.pt" target="_blank">Maria Catita</a> (<a class="link mapa-link" data-local="Maria Catita Lisboa" href="#">Mapa</a>) ou Fado em <strong>Alfama</strong> (<a class="link mapa-link" data-local="Alfama Lisboa" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 5 (11/02 — Sexta) — Bate-Volta: Sintra e Costa Atlântica</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Quinta da Regaleira</strong> (<a class="link mapa-link" data-local="Quinta da Regaleira Sintra" href="#">Mapa</a>), <strong>Cabo da Roca</strong> (<a class="link mapa-link" data-local="Cabo da Roca Colares Portugal" href="#">Mapa</a>), <strong>Azenhas do Mar</strong> (<a class="link mapa-link" data-local="Azenhas do Mar Colares Portugal" href="#">Mapa</a>) e <strong>Ciclovia do Guincho</strong> (<a class="link mapa-link" data-local="Praia do Guincho Cascais" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Palácio Nacional de Sintra</strong> (<a class="link mapa-link" data-local="Palacio Nacional de Sintra" href="#">Mapa</a>), <strong>Palácio da Pena</strong> (<a class="link mapa-link" data-local="Palacio Nacional da Pena Sintra" href="#">Mapa</a>) e <strong>Casa Piriquita</strong> (<a class="link mapa-link" data-local="Casa Piriquita Sintra" href="#">Mapa</a>).</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 6 (12/02 — Sábado) — Lisboa → Coimbra</h3>
+      <p><strong>Manhã:</strong> Trem Alfa Pendular <strong>Lisboa-Oriente</strong> (<a class="link mapa-link" data-local="Estacao do Oriente Lisboa" href="#">Mapa</a>) → <strong>Coimbra-B</strong> (<a class="link mapa-link" data-local="Estacao Ferroviaria de Coimbra-B" href="#">Mapa</a>) (~1h45).</p>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Jardim Botânico</strong> (<a class="link mapa-link" data-local="Jardim Botanico da Universidade de Coimbra" href="#">Mapa</a>), <strong>Ponte Pedro e Inês</strong> (<a class="link mapa-link" data-local="Ponte Pedro e Ines Coimbra" href="#">Mapa</a>) e <strong>Quinta das Lágrimas</strong> (<a class="link mapa-link" data-local="Quinta das Lagrimas Coimbra" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Universidade de Coimbra</strong> (<a class="link mapa-link" data-local="Universidade de Coimbra Paco das Escolas" href="#">Mapa</a> — <strong>Biblioteca Joanina</strong>, Capela de São Miguel e Sala dos Capelos).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Café:</strong> ☀️ <a class="link" href="https://pastelariabriosa.pt" target="_blank">Pastelaria Briosa</a> (<a class="link mapa-link" data-local="Pastelaria Briosa Coimbra" href="#">Mapa</a>) | 🌧️ <a class="link" href="http://cafesantacruz.com" target="_blank">Café Santa Cruz</a> (<a class="link mapa-link" data-local="Cafe Santa Cruz Coimbra" href="#">Mapa</a> — Fado às 18h)<br>
+        <strong>Jantar:</strong> ☀️ <a class="link" href="http://passaporte.pt" target="_blank">PASSAPORTE Coimbra</a> (<a class="link mapa-link" data-local="PASSAPORTE Coimbra" href="#">Mapa</a>) | 🌧️ <a class="link" href="https://fogoetradicao.pt" target="_blank">Fogo e Tradição</a> (<a class="link mapa-link" data-local="Restaurante Fogo e Tradicao Coimbra" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 7 (13/02 — Domingo) — Coimbra e Região Centro</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Mata Nacional do Bussaco</strong> (<a class="link mapa-link" data-local="Mata Nacional do Bussaco Luso Portugal" href="#">Mapa</a>), <strong>Aldeias do Xisto — Talasnal</strong> (<a class="link mapa-link" data-local="Aldeia do Talasnal Lousa" href="#">Mapa</a>) ou <strong>Mata do Choupal</strong> (<a class="link mapa-link" data-local="Mata Nacional do Choupal Coimbra" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Mosteiro de Santa Cruz</strong> (<a class="link mapa-link" data-local="Mosteiro de Santa Cruz Coimbra" href="#">Mapa</a>), <strong>Sé Velha</strong> (<a class="link mapa-link" data-local="Se Velha de Coimbra" href="#">Mapa</a>), <strong>Sé Nova</strong> (<a class="link mapa-link" data-local="Se Nova de Coimbra" href="#">Mapa</a>) e <strong>Museu Machado de Castro</strong> (<a class="link mapa-link" data-local="Museu Nacional de Machado de Castro Coimbra" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Almoço:</strong> ☀️ <a class="link" href="https://dish.co" target="_blank">Restaurante Maria Rio</a> (<a class="link mapa-link" data-local="Restaurante Maria Rio Coimbra" href="#">Mapa</a>) | 🌧️ <a class="link mapa-link" data-local="Taberna Casa Costa Coimbra" href="#">Taberna Casa Costa</a> <em>(Zé Manel fecha aos domingos)</em>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 8 (14/02 — Segunda / São Valentim) — Coimbra → Porto</h3>
+      <p><strong>Manhã:</strong> Trem <strong>Coimbra-B</strong> → <strong>Porto-Campanhã</strong> (<a class="link mapa-link" data-local="Estacao Ferroviaria de Porto-Campanha" href="#">Mapa</a>) (~1h10) + conexão urbana para <strong>Estação São Bento</strong> (<a class="link mapa-link" data-local="Estacao de Sao Bento Porto" href="#">Mapa</a>).</p>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p>Caminhada pela <strong>Foz do Douro</strong> (<a class="link mapa-link" data-local="Foz do Douro Porto" href="#">Mapa</a>) até o <strong>Parque da Cidade</strong> (<a class="link mapa-link" data-local="Parque da Cidade do Porto" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Estação São Bento</strong> (<a class="link mapa-link" data-local="Estacao de Sao Bento Porto" href="#">Mapa</a>), <strong>Livraria Lello</strong> (<a class="link mapa-link" data-local="Livraria Lello Porto" href="#">Mapa</a>), <strong>Palácio da Bolsa</strong> (<a class="link mapa-link" data-local="Palacio da Bolsa Porto" href="#">Mapa</a>) e <a class="link" href="http://thefeetingroom.com" target="_blank">The Feeting Room</a> (<a class="link mapa-link" data-local="The Feeting Room Largo dos Loios Porto" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Café:</strong> ☀️ <a class="link" href="https://natalisboa.com" target="_blank">NATA Lisboa</a> (<a class="link mapa-link" data-local="NATA Lisboa Santa Catarina Porto" href="#">Mapa</a>) | 🌧️ <a class="link" href="https://castropasteisdenata.pt" target="_blank">Castro Pastéis de Nata</a> (<a class="link mapa-link" data-local="Castro Atelier de Pasteis de Nata Porto" href="#">Mapa</a>)<br>
+        <strong>Refeições (reservar - São Valentim):</strong> 🌧️ <a class="link" href="https://petisqueiravoltaria.com" target="_blank">Petisqueira Voltaria</a> (<a class="link mapa-link" data-local="Petisqueira Voltaria Porto" href="#">Mapa</a>) ou <a class="link" href="http://brasao.pt" target="_blank">Brasão Aliados</a> (<a class="link mapa-link" data-local="Brasao Aliados Porto" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 9 (15/02 — Terça) — Porto, Vila Nova de Gaia e Vale do Douro</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Cruzeiro das Seis Pontes</strong> (<a class="link mapa-link" data-local="Cais da Ribeira Porto" href="#">Mapa</a>) ou bate-volta ao <strong>Vale do Douro / Pinhão</strong> (<a class="link mapa-link" data-local="Estacao Ferroviaria do Pinhao Portugal" href="#">Mapa</a>) e pôr do sol no <strong>Jardim do Morro</strong> (<a class="link mapa-link" data-local="Jardim do Morro Vila Nova de Gaia" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Caves Graham's</strong> (<a class="link mapa-link" data-local="Grahams Port Lodge Vila Nova de Gaia" href="#">Mapa</a>), complexo <strong>WOW</strong> (<a class="link mapa-link" data-local="World of Wine Vila Nova de Gaia" href="#">Mapa</a>) e <strong>Igreja de São Francisco</strong> (<a class="link mapa-link" data-local="Igreja de Sao Francisco Porto" href="#">Mapa</a>).</p></div>
+      </div>
+      <div style="margin-top:8px;"><span class="badge food">🍽️ Gastronomia</span>
+        <p><strong>Jantar:</strong> ☀️/🌧️ <a class="link" href="https://vinumatgrahams.com" target="_blank">Vinum (Caves Graham's)</a> (<a class="link mapa-link" data-local="Vinum Restaurant and Wine Bar Vila Nova de Gaia" href="#">Mapa</a>) ou 🌧️ <a class="link" href="https://botaebira.com" target="_blank">Bota & Bira</a> (<a class="link mapa-link" data-local="Bota & Bira Porto" href="#">Mapa</a>).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dia 10 (16/02 — Quarta) — Porto → Aeroporto de Lisboa → Belo Horizonte</h3>
+      <div class="grid-2">
+        <div><span class="badge sol">☀️ Opção Externa</span><p><strong>Cais da Ribeira</strong> (<a class="link mapa-link" data-local="Cais da Ribeira Porto" href="#">Mapa</a>), <strong>Ponte Luís I</strong> (<a class="link mapa-link" data-local="Ponte Luis I Porto" href="#">Mapa</a>) e <strong>Jardins do Palácio de Cristal</strong> (<a class="link mapa-link" data-local="Jardins do Palacio de Cristal Porto" href="#">Mapa</a>).</p></div>
+        <div><span class="badge chuva">🌧️ Opção Interna</span><p><strong>Mercado do Bolhão</strong> (<a class="link mapa-link" data-local="Mercado do Bolhao Porto" href="#">Mapa</a>) e <strong>Café Majestic</strong> (<a class="link mapa-link" data-local="Cafe Majestic Porto" href="#">Mapa</a>).</p></div>
+      </div>
+      <p style="margin-top:8px;"><strong>Tarde/Noite:</strong> Trem Alfa Pendular <strong>Porto-Campanhã</strong> → <strong>Lisboa-Oriente</strong> (~2h50) → Metrô Linha Vermelha (3 paradas) até o <strong>Aeroporto de Lisboa</strong> → Embarque para CNF.</p>
+    </div>
+  </section>
+
+     <!-- ABA 4: MAPAS -->
+  <section id="mapas" class="tab">
+    <div class="card">
+      <h2>🗺️ Mapas, Restaurantes e Rotas a Pé (Google Maps)</h2>
+      <p>Clique nos botões abaixo para abrir o pino exato de cada local ou iniciar a rota de caminhada:</p>
+
+      <!-- LISBOA -->
+      <h3>1. Lisboa e Arredores</h3>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn rota-link" style="background:#c8102e;" data-origem="Praca do Comercio Lisboa" data-destino="Castelo de Sao Jorge Lisboa" data-pontos="Elevador de Santa Justa Lisboa|Convento do Carmo Lisboa|Miradouro de Santa Luzia Lisboa" href="#">🚶 Rota de Caminhada Combinada (Centro Histórico)</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Hotel e Atrações:</strong></p>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn map mapa-link" data-local="Next Level Premium Hotels Lisbon Rua do Conde de Redondo 16 Lisboa" href="#">🏨 Hotel Lisboa</a>
+        <a class="btn mapa-link" data-local="Praca do Comercio Lisboa Portugal" href="#">📍 Praça do Comércio</a>
+        <a class="btn mapa-link" data-local="Mosteiro dos Jeronimos Praca do Imperio Lisboa" href="#">📍 Mosteiro dos Jerónimos</a>
+        <a class="btn mapa-link" data-local="Castelo de Sao Jorge Lisboa Portugal" href="#">📍 Castelo de São Jorge</a>
+        <a class="btn mapa-link" data-local="Palacio dos Marqueses de Fronteira Lisboa" href="#">📍 Palácio Fronteira</a>
+        <a class="btn mapa-link" data-local="A Vida Portuguesa Largo do Intendente Lisboa" href="#">📍 A Vida Portuguesa</a>
+        <a class="btn mapa-link" data-local="Palacio Nacional da Pena Sintra Portugal" href="#">📍 Sintra (Palácio da Pena)</a>
+        <a class="btn mapa-link" data-local="Cabo da Roca Colares Portugal" href="#">📍 Cabo da Roca</a>
+        <a class="btn mapa-link" data-local="Azenhas do Mar Colares Portugal" href="#">📍 Azenhas do Mar</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Cafés e Restaurantes:</strong></p>
+      <div class="btn-group" style="margin-bottom:20px;">
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Hygge Kaffe Rua Tomas Ribeiro 95B Lisboa" href="#">☕ Hygge Kaffe Picoas</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Pastelaria Camoes Lisboa" href="#">☕ Pastelaria Camões</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Pasteis de Belem Lisboa" href="#">☕ Pastéis de Belém</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Pata Negra Lisboa" href="#">🍽️ Pata Negra</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Floresta das Escadinhas Lisboa" href="#">🍽️ Floresta das Escadinhas</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Time Out Market Lisboa" href="#">🍽️ Time Out Market</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Antu Alfama Lisboa" href="#">🍽️ Antù Alfama</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="A Nossa Casa Rua da Atalaia 31 Lisboa" href="#">🍽️ A Nossa Casa</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Maria Catita Lisboa" href="#">🍽️ Maria Catita</a>
+	<a class="btn mapa-link" style="background:#047857;" data-local="Pingo Doce Rua do Conde de Redondo 41 Lisboa" href="#">🛒 Pingo Doce (Perto do Hotel)</a>
+	<a class="btn mapa-link" style="background:#047857;" data-local="Enjoy Supermarket Av Duque de Loule 56 Lisboa" href="#">🛒 Enjoy Supermarket (Até 00h)</a>
+      </div>
+
+      <!-- COIMBRA -->
+      <h3>2. Coimbra e Região</h3>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn rota-link" style="background:#c8102e;" data-origem="ZERO Box Lodge Coimbra" data-destino="Quinta das Lagrimas Coimbra" data-pontos="Mosteiro de Santa Cruz Coimbra|Se Velha de Coimbra|Universidade de Coimbra|Ponte Pedro e Ines Coimbra" href="#">🚶 Rota de Caminhada Combinada (Baixa, Universidade e Rio)</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Hotel e Atrações:</strong></p>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn map mapa-link" data-local="ZERO Box Lodge Coimbra Av. Emidio Navarro 45" href="#">🏨 Hotel Coimbra</a>
+        <a class="btn mapa-link" data-local="Universidade de Coimbra Paco das Escolas" href="#">📍 Universidade / Bib. Joanina</a>
+        <a class="btn mapa-link" data-local="Mosteiro de Santa Cruz Coimbra" href="#">📍 Mosteiro de Santa Cruz</a>
+        <a class="btn mapa-link" data-local="Quinta das Lagrimas Coimbra Portugal" href="#">📍 Quinta das Lágrimas</a>
+        <a class="btn mapa-link" data-local="Mata Nacional do Bussaco Luso Portugal" href="#">📍 Mata do Bussaco</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Cafés e Restaurantes:</strong></p>
+      <div class="btn-group" style="margin-bottom:20px;">
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Pastelaria Briosa Coimbra" href="#">☕ Pastelaria Briosa</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Cafe Santa Cruz Praca 8 de Maio Coimbra" href="#">☕ Café Santa Cruz</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Restaurante Maria Rio Coimbra" href="#">🍽️ Restaurante Maria Rio</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Ze Manel dos Ossos Coimbra" href="#">🍽️ Zé Manel dos Ossos</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="PASSAPORTE Coimbra" href="#">🍽️ PASSAPORTE Coimbra</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Restaurante Fogo e Tradicao Coimbra" href="#">🍽️ Fogo e Tradição</a>
+	<a class="btn mapa-link" style="background:#047857;" data-local="Pingo Doce Rua Joao de Ruao 171 Coimbra" href="#">🛒 Pingo Doce (Baixa)</a>
+      </div>
+
+      <!-- PORTO -->
+      <h3>3. Porto e Vila Nova de Gaia</h3>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn rota-link" style="background:#c8102e;" data-origem="Mercado do Bolhao Porto" data-destino="Jardim do Morro Vila Nova de Gaia" data-pontos="Estacao de Sao Bento Porto|Livraria Lello Porto|Se do Porto|Cais da Ribeira Porto|Ponte Luis I Porto" href="#">🚶 Rota de Caminhada Combinada (Centro, Ribeira e Ponte Luís I)</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Hotel e Atrações:</strong></p>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <a class="btn map mapa-link" data-local="B&B HOTEL Porto Centro Massarelos Rua da Paz 163 Porto" href="#">🏨 Hotel Porto</a>
+        <a class="btn mapa-link" data-local="Estacao de Sao Bento Porto Portugal" href="#">📍 Estação São Bento</a>
+        <a class="btn mapa-link" data-local="Livraria Lello Rua das Carmelitas Porto" href="#">📍 Livraria Lello</a>
+        <a class="btn mapa-link" data-local="The Feeting Room Largo dos Loios Porto" href="#">📍 The Feeting Room</a>
+        <a class="btn mapa-link" data-local="Cais da Ribeira Porto Portugal" href="#">📍 Ribeira e Ponte Luís I</a>
+        <a class="btn mapa-link" data-local="Grahams Port Lodge Vila Nova de Gaia" href="#">📍 Caves Graham's (Gaia)</a>
+        <a class="btn mapa-link" data-local="Mercado do Bolhao Porto Portugal" href="#">📍 Mercado do Bolhão</a>
+      </div>
+      <p style="margin:6px 0 4px; font-size:0.88rem; color:#444;"><strong>Cafés e Restaurantes:</strong></p>
+      <div class="btn-group">
+        <a class="btn mapa-link" style="background:#b45309;" data-local="NATA Lisboa Santa Catarina Porto" href="#">☕ NATA Lisboa</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Castro Atelier de Pasteis de Nata Porto" href="#">☕ Castro Pastéis de Nata</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Cafe Majestic Porto" href="#">☕ Café Majestic</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Dama Pe de Cabra Porto" href="#">🍽️ Dama Pé de Cabra</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Petisqueira Voltaria Porto" href="#">🍽️ Petisqueira Voltaria</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Brasao Aliados Porto" href="#">🍽️ Brasão Aliados</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Vinum Restaurant and Wine Bar Vila Nova de Gaia" href="#">🍽️ Vinum (Caves Graham's)</a>
+        <a class="btn mapa-link" style="background:#b45309;" data-local="Bota & Bira Porto" href="#">🍽️ Bota & Bira</a>
+	<a class="btn mapa-link" style="background:#047857;" data-local="Supermercados Froiz Rua do Bom Sucesso 61 Porto" href="#">🛒 Supermercado Froiz (Perto do Hotel)</a>
+	<a class="btn mapa-link" style="background:#047857;" data-local="Pingo Doce Rua de Sa da Bandeira 385 Porto" href="#">🛒 Pingo Doce (Centro / Bolhão)</a>
+      </div>
+    </div>
+
+       </section>
+
+  <!-- ABA 5: CHECKLIST -->
+  <section id="checklist" class="tab">
+    <div class="card">
+      <h2>✅ Checklist de Planejamento e Mala de Bordo (Viagem 2028)</h2>
+      <div class="check-item"><input type="checkbox"><div><strong>11 a 12 meses antes (Fev/Mar 2027):</strong> Reservar os 3 hotéis com cancelamento grátis assim que abrirem o calendário de fevereiro de 2028.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>330 dias antes (Meados de Março 2027):</strong> Monitorar abertura das passagens aéreas CNF–LIS para 08 a 17/02/2028.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>60 a 30 dias antes (Dez 2027 / Jan 2028):</strong> Comprar trens no site da <a class="link" href="https://cp.pt" target="_blank">Comboios de Portugal (CP)</a> na tarifa <em>Bilhete Promo</em>.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>30 a 15 dias antes (Janeiro 2028):</strong> Reservar ingressos com horário marcado para <strong>Mosteiro dos Jerónimos</strong>, <strong>Palácio da Pena</strong>, <strong>Biblioteca Joanina</strong> e <strong>Livraria Lello</strong>.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>15 dias antes (Final de Janeiro 2028):</strong> Emitir Seguro Viagem (€ 30.000), solicitar autorização eletrônica obrigatória <strong>ETIAS</strong> e ativar <strong>eSIM / chip internacional</strong>.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>Mala de Bordo (Inverno 10 kg):</strong> 2 segundas peles térmicas, 3 blusas, 2 calças, 1 casaco impermeável corta-vento (ir vestido no voo), 2 pares de calçados antiderrapantes, <strong>adaptador Tipo F (230V)</strong> e saquinho Ziploc (1L) para líquidos até 100 ml.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>Dinheiro em espécie:</strong> Levar cerca de € 100 a € 150 trocados (algumas tascas tradicionais como <em>Zé Manel dos Ossos</em> e <em>Dama Pé de Cabra</em> não aceitam cartão).</div></div>
+    </div>
+  </section>
+
+  <!-- ABA 6: GUIA RÁPIDO DE TRANSPORTE -->
+  <section id="transporte" class="tab">
+    <div class="card">
+      <h2>🚇 Guia Rápido de Transporte Urbano e Trens</h2>
+      <p>Em Portugal, cada pessoa precisa ter o seu próprio cartão de transporte individual (não é possível passar o mesmo cartão duas vezes na catraca).</p>
+
+      <h3>1. Lisboa: Cartão Navegante Ocasional</h3>
+      <ul>
+        <li><strong>Onde comprar:</strong> Nas máquinas automáticas dentro da estação de metrô do Aeroporto de Lisboa (Linha Vermelha) ou em qualquer estação de metrô/trem.</li>
+        <li><strong>Custo do cartão físico:</strong> € 0,50 (recarregável e válido por 1 ano).</li>
+        <li><strong>Como carregar (2 opções):</strong>
+          <br>• <strong>Modalidade Zapping (Recomendada):</strong> Você carrega um valor em saldo (ex.: € 10 ou € 15) e cada viagem de metrô, ônibus (Carris) ou bonde (incluindo o elétrico 28 e o 15E para Belém) custa menos que o bilhete avulso. Também vale nos trens urbanos para Sintra e Cascais.
+          <br>• <strong>Passe 24 horas:</strong> Custa cerca de € 6,80 e dá viagens ilimitadas de metrô, ônibus e bondes por 24h a partir da primeira validação (ótimo para dias intensos em Lisboa).
+        </li>
+        <li><strong>Atenção:</strong> Não misture saldo <em>Zapping</em> com bilhetes avulsos/diários no mesmo cartão; o sistema só aceita um tipo de carregamento por vez.</li>
+      </ul>
+
+      <h3>2. Porto: Cartão Andante Azul</h3>
+      <ul>
+        <li><strong>Onde comprar:</strong> Nas máquinas automáticas das estações de metrô ou trem (como Campanhã, Trindade e São Bento).</li>
+        <li><strong>Custo do cartão físico:</strong> € 0,60 (recarregável, feito de papel cartão resistente).</li>
+        <li><strong>Como funciona:</strong> O sistema do Porto funciona por <strong>zonas</strong>. Para todo o centro turístico (Trindade, Aliados, Bolhão, São Bento, Ribeira e Vila Nova de Gaia), compre viagens <strong>Título Z2</strong> (cerca de € 1,40 por viagem, com baldeação livre entre metrô e ônibus por 1 hora).</li>
+        <li><strong>Regra de ouro:</strong> Sempre encoste o cartão Andante no validador amarelo <strong>antes de entrar na plataforma</strong> do metrô ou ao subir no ônibus — não há catracas físicas, mas a fiscalização é frequente e a multa é alta.</li>
+      </ul>
+
+      <h3>3. Coimbra: Locomoção a Pé e Ônibus (SMTUC)</h3>
+      <ul>
+        <li>Como o hotel fica na parte plana da Baixa, você fará quase tudo a pé.</li>
+        <li>Para subir até a Universidade de Coimbra sem encarar a ladeira íngreme, pegue os micro-ônibus elétricos da linha <strong>Botânico</strong> ou ônibus urbanos na Av. Emídio Navarro/Portagem (bilhete comprado direto com o motorista em dinheiro trocado, ~€ 1,60).</li>
+      </ul>
+
+      <h3>4. Trens Entre Cidades (Comboios de Portugal - CP)</h3>
+      <ul>
+        <li><strong>Bilhete Promo:</strong> Compre pelo site ou app oficial da <a class="link" href="https://cp.pt" target="_blank">CP (Comboios de Portugal)</a> com mais de 8 dias de antecedência para descontos de até 65% nos trens <em>Alfa Pendular</em> (AP) e <em>Intercidades</em> (IC).</li>
+        <li><strong>Dica no Porto:</strong> O bilhete de longa distância até <em>Porto-Campanhã</em> dá direito gratuito ao trem urbano até a estação central <em>Porto-São Bento</em> (basta apresentar o mesmo bilhete da CP).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 7: DICAS ESSENCIAIS -->
+  <section id="dicas" class="tab">
+    <div class="card">
+      <h2>💡 Dicas Essenciais e Regras Práticas em Portugal</h2>
+
+      <h3>1. Regras Rígidas de Mala de Bordo (Ida e Volta)</h3>
+      <ul>
+        <li><strong>Peso e dimensões:</strong> Máximo de <strong>10 kg</strong> na mala de cabine (55 × 40 × 20 cm) + <strong>1 mochila/bolsa pessoal</strong> (40 × 30 × 15 cm) embaixo do assento. Excedentes são cobrados no portão (€ 60 a € 80).</li>
+        <li><strong>Líquidos no Aeroporto de Lisboa:</strong> Na volta, todos os líquidos, géis e cremes (até 100 ml cada) devem caber dentro de <strong>1 único saco transparente fechável (Ziploc) de no máximo 1 litro</strong>, retirado da mala no raio-X.</li>
+        <li><strong>Vinhos e azeites:</strong> Não passam na inspeção de cabine. Para trazer garrafas do Porto, compre exclusivamente no <strong>Duty Free de Lisboa</strong> após o controle de segurança (eles lacram com a nota fiscal).</li>
+      </ul>
+
+      <h3>2. Documentação e Imigração (Tratado de Schengen)</h3>
+      <ul>
+        <li><strong>Documentos obrigatórios:</strong> Passaporte válido (mínimo 3 meses após a volta), passagem de retorno, reservas dos 3 hotéis, <strong>Seguro Viagem</strong> (cobertura mínima de € 30.000) e comprovação financeira (~€ 75 entrada + € 40/dia por pessoa).</li>
+        <li><strong>Autorização ETIAS:</strong> Como a viagem é em 2027, verifique a emissão obrigatória da autorização eletrônica europeia ETIAS (€ 7 online) dias antes do embarque.</li>
+      </ul>
+
+      <h3>3. Etiqueta de Restaurante (O "Couvert" Não É Cortesia)</h3>
+      <ul>
+        <li><strong>Entradas na mesa:</strong> Pães, azeitonas, queijos e patês trazidos antes do prato principal <strong>são cobrados por item</strong> se consumidos. Se não quiser, diga educadamente <em>"Não obrigado, pode levar"</em> logo na chegada.</li>
+        <li><strong>Gorjeta:</strong> Não há taxa de 10% obrigatória na conta. Arredondar o valor ou deixar € 2 a € 5 é opcional.</li>
+      </ul>
+
+      <h3>4. Internet e Pagamentos</h3>
+      <ul>
+        <li><strong>Chip / eSIM:</strong> Instale um eSIM internacional (Airalo/Holafly) ou compre um chip pré-pago da <em>Vodafone Portugal</em> no desembarque em Lisboa (~€ 15) para usar mapas e apps na rua.</li>
+        <li><strong>Cartões e Dinheiro:</strong> Use cartão multimoeda (Wise/Nomad) por aproximação no celular e leve € 100 a € 150 em notas pequenas (€ 5, € 10, € 20) para tascas que não aceitam cartão.</li>
+      </ul>
+
+      <h3>5. Aplicativos Indispensáveis no Celular</h3>
+      <ul>
+        <li><strong>CP - Comboios de Portugal:</strong> Para comprar trens e apresentar o QR Code da passagem direto na tela.</li>
+        <li><strong>Bolt e Uber:</strong> O <em>Bolt</em> costuma ser mais barato e rápido que o Uber em Lisboa e no Porto.</li>
+        <li><strong>IPMA (Meteorologia):</strong> Previsão oficial de Portugal para decidir na véspera entre o <strong>Plano A (Externo)</strong> e o <strong>Plano B (Interno)</strong>.</li>
+        <li><strong>Navegante / Anda:</strong> Para consultar saldo e recarregar os cartões de transporte via NFC.</li>
+      </ul>
+
+      <h3>6. Tomadas e Emergências</h3>
+      <ul>
+        <li><strong>Tomadas e Voltagem:</strong> Padrão europeu <strong>Tipo F</strong> (dois pinos redondos grossos com encaixe fundo) e voltagem <strong>230V</strong>. Leve adaptador universal.</li>
+        <li><strong>Número de Emergência:</strong> Disque <strong>112</strong> (polícia, ambulância e bombeiros em toda a União Europeia, gratuito mesmo sem sinal de operadora).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 8: PLANO DE POUPANÇA MENSAL -->
+  <section id="poupanca" class="tab">
+    <div class="card">
+      <h2>🐖 Plano de Poupança Mensal (Dez/2026 a Jan/2028)</h2>
+      <p>Cálculo baseado no <strong>teto máximo do orçamento 2028 (R$ 27.620,00)</strong> dividido em <strong>14 meses</strong> antes do embarque:</p>
+      <table>
+        <thead>
+          <tr><th>Participante</th><th>Meta Mensal</th><th>Meta Total (14 Meses)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lucas</strong></td><td>R$ 986,43</td><td>R$ 13.810,00</td></tr>
+          <tr><td><strong>Shayene</strong></td><td>R$ 986,43</td><td>R$ 13.810,00</td></tr>
+          <tr class="total-row"><td>TOTAL DO CASAL</td><td>R$ 1.972,86 / mês</td><td>R$ 27.620,00</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem; color:#555; margin-top:8px;"><em>Dica:</em> Como passagens e hotéis serão pagos entre março e abril de 2027 (meses 4 e 5), vocês já terão acumulado ~R$ 7.890 a R$ 9.860 até lá para pagar à vista com desconto ou abater parcelas.</p>
+
+      <h3 style="margin-top:18px;">✅ Checklist Mensal de Depósitos (Salvo Automaticamente)</h3>
+      <div class="check-item"><input type="checkbox"><div><strong>01. Dezembro / 2026:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 1.972,86</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>02. Janeiro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 3.945,71</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>03. Fevereiro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 5.918,57</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>04. Março / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 7.891,43 (Abertura de voos/hotéis)</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>05. Abril / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 9.864,29</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>06. Maio / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 11.837,14</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>07. Junho / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 13.810,00 (50% da meta!)</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>08. Julho / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 15.782,86</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>09. Agosto / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 17.755,71</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>10. Setembro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 19.728,57</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>11. Outubro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 21.701,43</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>12. Novembro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 23.674,29</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>13. Dezembro / 2027:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 25.647,14</em></div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>14. Janeiro / 2028:</strong> Lucas (R$ 986,43) + Shayene (R$ 986,43) — <em>Acumulado: R$ 27.620,00 (100% Concluído!)</em></div></div>
+    </div>
+  </section>
+
+
+</main>
+
+<script>
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    document.querySelectorAll('nav button').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    var target = document.getElementById(tabId);
+    if (target) {
+      target.classList.add('active');
+    }
+    if (btn) {
+      btn.classList.add('active');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Monta links do Google Maps
+    var baseBusca = ['https:/', 'www.google.com', 'maps', 'search', '?api=1&query='].join('/');
+    var baseRota = ['https:/', 'www.google.com', 'maps', 'dir', '?api=1&origin='].join('/');
+
+    document.querySelectorAll('.mapa-link').forEach(function(btn) {
+      var local = encodeURIComponent(btn.getAttribute('data-local'));
+      btn.href = baseBusca + local;
+      btn.target = '_blank';
+    });
+
+    document.querySelectorAll('.rota-link').forEach(function(btn) {
+      var orig = encodeURIComponent(btn.getAttribute('data-origem'));
+      var dest = encodeURIComponent(btn.getAttribute('data-destino'));
+      var pts = encodeURIComponent(btn.getAttribute('data-pontos'));
+      btn.href = baseRota + orig + '&destination=' + dest + '&waypoints=' + pts + '&travelmode=walking';
+      btn.target = '_blank';
+    });
+
+     //2. Salva e restaura todos os checkboxes da página
+    var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(function(box, index) {
+      var savedState = localStorage.getItem('portugal_all_checks_' + index);
+      if (savedState === 'true') {
+        box.checked = true;
+      }
+      box.addEventListener('change', function() {
+        localStorage.setItem('portugal_all_checks_' + index, box.checked);
+      });
+    });
+
+  });
+</script>
+</body>
+</html>
+
