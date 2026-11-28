@@ -37,6 +37,13 @@
   @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
   .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
   .check-item input { transform: scale(1.25); margin-top: 4px; }
+  .btn-dia { border: 1px solid #b6c6d6; background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .btn-dia.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .resumo-local { font-size: 0.86rem; color: #444; background: #f8fafc; padding: 6px 10px; border-left: 3px solid var(--primary); border-radius: 4px; margin: 6px 0 0; }
+  #roteiro .card[data-dia] h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
+  #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
+  #roteiro .card[data-dia].recolhido > :not(h3):not(.resumo-local) { display: none; }
 </style>
 </head>
 <body>
@@ -63,7 +70,7 @@
   <section id="orcamento" class="tab active">
     <div class="card">
       <h2>Resumo Financeiro — Projeção Fevereiro 2028 (Baixa Temporada)</h2>
-      <p style="font-size:0.9rem; color:#2e7d32; background:#eaf7ed; padding:8px 12px; border-radius:6px;"><strong>✅ Vantagem no Calendário 2028:</strong> O Carnaval de 2028 será em 29 de fevereiro. Viajando de 07 a 16/02 (terça a quinta), você aproveita a baixa temporada pura antes da alta de feriado.</p>
+      <p style="font-size:0.9rem; color:#2e7d32; background:#eaf7ed; padding:8px 12px; border-radius:6px;"><strong>✅ Vantagem no Calendário 2028:</strong> O Carnaval de 2028 será em 29 de fevereiro. Viajando de 07 a 16/02 (segunda a quarta), você aproveita a baixa temporada pura antes da alta de feriado.</p>
       <table>
         <thead>
           <tr><th>Categoria</th><th>Detalhamento (Previsão 2028)</th><th>Por Pessoa</th><th>Total (Casal)</th></tr>
@@ -343,7 +350,7 @@
     <div class="card">
       <h2>✅ Checklist de Planejamento e Mala de Bordo (Viagem 2028)</h2>
       <div class="check-item"><input type="checkbox"><div><strong>11 a 12 meses antes (Fev/Mar 2027):</strong> Reservar os 3 hotéis com cancelamento grátis assim que abrirem o calendário de fevereiro de 2028.</div></div>
-      <div class="check-item"><input type="checkbox"><div><strong>330 dias antes (Meados de Março 2027):</strong> Monitorar abertura das passagens aéreas CNF–LIS para 08 a 17/02/2028.</div></div>
+      <div class="check-item"><input type="checkbox"><div><strong>330 dias antes (Meados de Março 2027):</strong> Monitorar abertura das passagens aéreas CNF–LIS para 07 a 16/02/2028.</div></div>
       <div class="check-item"><input type="checkbox"><div><strong>60 a 30 dias antes (Dez 2027 / Jan 2028):</strong> Comprar trens no site da <a class="link" href="https://cp.pt" target="_blank">Comboios de Portugal (CP)</a> na tarifa <em>Bilhete Promo</em>.</div></div>
       <div class="check-item"><input type="checkbox"><div><strong>30 a 15 dias antes (Janeiro 2028):</strong> Reservar ingressos com horário marcado para <strong>Mosteiro dos Jerónimos</strong>, <strong>Palácio da Pena</strong>, <strong>Biblioteca Joanina</strong> e <strong>Livraria Lello</strong>.</div></div>
       <div class="check-item"><input type="checkbox"><div><strong>15 dias antes (Final de Janeiro 2028):</strong> Emitir Seguro Viagem (€ 30.000), solicitar autorização eletrônica obrigatória <strong>ETIAS</strong> e ativar <strong>eSIM / chip internacional</strong>.</div></div>
@@ -406,7 +413,7 @@
       <h3>2. Documentação e Imigração (Tratado de Schengen)</h3>
       <ul>
         <li><strong>Documentos obrigatórios:</strong> Passaporte válido (mínimo 3 meses após a volta), passagem de retorno, reservas dos 3 hotéis, <strong>Seguro Viagem</strong> (cobertura mínima de € 30.000) e comprovação financeira (~€ 75 entrada + € 40/dia por pessoa).</li>
-        <li><strong>Autorização ETIAS:</strong> Como a viagem é em 2027, verifique a emissão obrigatória da autorização eletrônica europeia ETIAS (€ 7 online) dias antes do embarque.</li>
+        <li><strong>Autorização ETIAS:</strong> Como a viagem é em 2028, verifique a emissão obrigatória da autorização eletrônica europeia ETIAS (€ 7 online) dias antes do embarque.</li>
       </ul>
 
       <h3>3. Etiqueta de Restaurante (O "Couvert" Não É Cortesia)</h3>
@@ -475,27 +482,49 @@
 
 </main>
 
+
+<style>
+  .btn-dia { border: 1px solid #b6c6d6; background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .btn-dia.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  #roteiro .card[data-dia] h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
+  #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
+  #roteiro .card[data-dia].recolhido > :not(h3) { display: none; }
+</style>
+
+</div>
+</section>
+</main>
 <script>
   function openTab(tabId, btn) {
-    document.querySelectorAll('.tab').forEach(function(t) {
-      t.classList.remove('active');
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+    var alvo = document.getElementById(tabId);
+    if (alvo) alvo.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  var cardsDias = Array.from(document.querySelectorAll('#roteiro .card')).filter(function(card) {
+    return card.querySelector('h3');
+  });
+
+  function filtrarDia(dia, btn) {
+    document.querySelectorAll('.btn-dia').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+
+    cardsDias.forEach(function(card) {
+      if (dia === 'todos' || card.getAttribute('data-dia') == dia) {
+        card.style.display = 'block';
+        if (dia !== 'todos') card.classList.remove('recolhido');
+      } else {
+        card.style.display = 'none';
+      }
     });
-    document.querySelectorAll('nav button').forEach(function(b) {
-      b.classList.remove('active');
-    });
-    var target = document.getElementById(tabId);
-    if (target) {
-      target.classList.add('active');
-    }
-    if (btn) {
-      btn.classList.add('active');
-    }
   }
 
   document.addEventListener('DOMContentLoaded', function() {
-    // 1. Monta links do Google Maps
-    var baseBusca = ['https:/', 'www.google.com', 'maps', 'search', '?api=1&query='].join('/');
-    var baseRota = ['https:/', 'www.google.com', 'maps', 'dir', '?api=1&origin='].join('/');
+    var baseBusca = ['https:/', '://google.com', 'maps', 'search', '?api=1&query='].join('/');
+    var baseRota = ['https:/', '://google.com', 'maps', 'dir', '?api=1&origin='].join('/');
 
     document.querySelectorAll('.mapa-link').forEach(function(btn) {
       var local = encodeURIComponent(btn.getAttribute('data-local'));
@@ -511,103 +540,74 @@
       btn.target = '_blank';
     });
 
-     //2. Salva e restaura todos os checkboxes da página
-    var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-    checkboxes.forEach(function(box, index) {
-      var savedState = localStorage.getItem('portugal_all_checks_' + index);
-      if (savedState === 'true') {
-        box.checked = true;
+    var infoLoc = {
+      1: "🛫 Embarque: Aeroporto de Confins (CNF) | 🌙 Pernoite: A bordo (Voo Noturno)",
+      2: "🏨 Base: Next Level Lisbon (Metrô Picoas) | 🚇 Transp.: Metrô Linha Azul/Verde + Balsa Cacilhas",
+      3: "🏨 Base: Next Level Lisbon | 🚋 Transp.: Bonde 15E (Belém) + Metrô Jardim Zoológico (Fronteira)",
+      4: "🏨 Base: Next Level Lisbon | 🚶 Transp.: A pé / Bolt até Miradouros e Alfama",
+      5: "🏨 Base: Next Level Lisbon | 🚆 Estação: Trem na Estação do Rossio → Sintra (~40 min)",
+      6: "🏨 Check-in: ZERO Box Lodge Coimbra (Baixa) | 🚆 Estação: Lisboa-Oriente → Coimbra-B (~1h45)",
+      7: "🏨 Base: ZERO Box Lodge Coimbra | 🚌 Transp.: Micro-ônibus Botânico ou Carro/Excursão (Bussaco/Lousã)",
+      8: "🏨 Check-in: B&B Hotel Massarelos (Porto) | 🚆 Estação: Coimbra-B → Porto-Campanhã → São Bento",
+      9: "🏨 Base: B&B Hotel Massarelos (Porto) | 🚶/🚆 Transp.: Ponte Luís I a pé (Gaia) ou Trem São Bento (Douro)",
+      10: "🛫 Retorno: Porto-Campanhã → Lisboa-Oriente (~2h50) → Metrô Linha Vermelha → Aeroporto LIS"
+    };
+
+    cardsDias.forEach(function(card, idx) {
+      var numDia = idx + 1;
+      card.setAttribute('data-dia', numDia);
+      card.classList.add('recolhido');
+      var titulo = card.querySelector('h3');
+      if (infoLoc[numDia]) {
+        var resumo = document.createElement('div');
+        resumo.className = 'resumo-local';
+        resumo.textContent = infoLoc[numDia];
+        titulo.insertAdjacentElement('afterend', resumo);
       }
-      box.addEventListener('change', function() {
-        localStorage.setItem('portugal_all_checks_' + index, box.checked);
+      titulo.addEventListener('click', function() {
+        card.classList.toggle('recolhido');
       });
     });
 
-  });
-</script>
-<style>
-  .btn-dia { border: 1px solid #b6c6d6; background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-  .btn-dia.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  #roteiro .card[data-dia] h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
-  #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
-  #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
-  #roteiro .card[data-dia].recolhido > :not(h3) { display: none; }
-</style>
-
-<script>
-  // Numera automaticamente os 10 cards de dias e ativa o clique para recolher
-  var cardsDias = Array.from(document.querySelectorAll('#roteiro .card')).filter(function(card) {
-    return card.querySelector('h3');
-  });
-
-  cardsDias.forEach(function(card, idx) {
-    var numDia = idx + 1;
-    card.setAttribute('data-dia', numDia);
-    var titulo = card.querySelector('h3');
-    titulo.title = 'Clique para esconder ou mostrar este dia';
-    titulo.addEventListener('click', function() {
-      card.classList.toggle('recolhido');
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(box, index) {
+      if (localStorage.getItem('portugal_check_' + index) === 'true') box.checked = true;
+      box.addEventListener('change', function() {
+        localStorage.setItem('portugal_check_' + index, box.checked);
+      });
     });
-  });
 
-  // Filtra para exibir apenas o dia selecionado (ex: Dia 10) ou todos
-  function filtrarDia(dia, btn) {
-    document.querySelectorAll('.btn-dia').forEach(function(b) {
-      b.classList.remove('active');
-    });
-    if (btn) btn.classList.add('active');
+    var checklistCard = document.querySelector('#checklist .card');
+    if (checklistCard) {
+      var agendaBox = document.createElement('div');
+      agendaBox.style.cssText = 'margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;';
 
-    cardsDias.forEach(function(card) {
-      if (dia === 'todos' || card.getAttribute('data-dia') == dia) {
-        card.style.display = 'block';
-        if (dia !== 'todos') card.classList.remove('recolhido');
-      } else {
-        card.style.display = 'none';
+      function criarLinkICS(ini, fim, tit, desc) {
+        var ics = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Portugal 2028//PT', 'BEGIN:VEVENT',
+          'DTSTART:' + ini, 'DTEND:' + fim, 'SUMMARY:' + tit, 'DESCRIPTION:' + desc,
+          'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + tit, 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
       }
-    });
-  }
+
+      var linkVoos = criarLinkICS('20270315T120000Z', '20270315T130000Z', 'Portugal 2028: Voos CNF-LIS e Hoteis', 'Viagem 07 a 16/02/2028 (Lucas e Shayene). Pesquisar voos CNF-LIS (mala de bordo) e reservar hotéis com cancelamento grátis.');
+      var linkTrens = criarLinkICS('20280105T120000Z', '20280105T130000Z', 'Portugal 2028: Trens CP e Ingressos', 'Comprar trens no site da CP (Bilhete Promo) e reservar ingressos: Jeronimos, Pena, Joanina e Lello.');
+
+      var st1 = 'display:inline-block; background:#0f4c81; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
+      var st2 = 'display:inline-block; background:#2e7d32; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
+
+      agendaBox.innerHTML =
+        '<a style="' + st1 + '" href="' + linkVoos + '" download="lembrete-voos-hoteis-2028.ics">📅 Lembrete Voos e Hotéis (15/03/2027)</a>' +
+        '<a style="' + st2 + '" href="' + linkTrens + '" download="lembrete-trens-ingressos-2028.ics">🚄 Lembrete Trens e Ingressos (05/01/2028)</a>';
+
+      checklistCard.appendChild(agendaBox);
+    }
+  });
 </script>
-
-<script>
-  // Cria botão que gera arquivo de agenda (.ics) compatível com Google Agenda, iPhone e Outlook
-  const checklistCard = document.querySelector('#checklist .card');
-  if (checklistCard) {
-    const agendaBox = document.createElement('div');
-    agendaBox.style.marginTop = '16px';
-    agendaBox.innerHTML = '<button style="background:#0f4c81; color:#ffffff; padding:10px 16px; border-radius:6px; border:none; font-size:0.92rem; font-weight:600; cursor:pointer;" onclick="baixarLembreteAgenda()">📅 Adicionar Lembrete na Agenda (15/03/2027)</button>';
-    checklistCard.appendChild(agendaBox);
-  }
-
-  function baixarLembreteAgenda() {
-    const conteudoICS = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Roteiro Portugal 2028//PT',
-      'BEGIN:VEVENT',
-      'DTSTART:20270315T120000Z',
-      'DTEND:20270315T130000Z',
-      'SUMMARY:Portugal 2028: Abertura Passagens CNF-LIS e Hoteis',
-      'DESCRIPTION:Viagem: 07 a 16/02/2028 (Lucas e Shayene).\\n1. Pesquisar voos CNF-LIS (mala de bordo).\\n2. Reservar hoteis com cancelamento gratis: Next Level Lisbon (08-12/02), ZERO Box Coimbra (12-14/02) e B&B Massarelos Porto (14-17/02).',
-      'BEGIN:VALARM',
-      'TRIGGER:-PT30M',
-      'ACTION:DISPLAY',
-      'DESCRIPTION:Lembrete Portugal 2028',
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([conteudoICS], { type: 'text/calendar;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'lembrete-portugal-2028.ics';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-</script>
-
-
 </body>
 </html>
+
+
+    
 
