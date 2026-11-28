@@ -122,6 +122,22 @@
 
   <!-- ABA 3: ROTEIRO 10 DIAS (PARTE 1: DIAS 1 A 5 COM TODOS OS MAPAS) -->
   <section id="roteiro" class="tab">
+    <div class="card" style="padding:12px 16px; background:#eef4fa;">
+      <p style="margin:0 0 8px; font-size:0.9rem; font-weight:600; color:var(--primary);">🔎 Filtrar dia específico (ou clique no título de qualquer dia para recolher):</p>
+      <div id="filtro-dias" class="btn-group" style="margin-top:0; gap:6px;">
+        <button class="btn-dia active" onclick="filtrarDia('todos', this)">Todos os Dias</button>
+        <button class="btn-dia" onclick="filtrarDia(1, this)">Dia 1</button>
+        <button class="btn-dia" onclick="filtrarDia(2, this)">Dia 2</button>
+        <button class="btn-dia" onclick="filtrarDia(3, this)">Dia 3</button>
+        <button class="btn-dia" onclick="filtrarDia(4, this)">Dia 4</button>
+        <button class="btn-dia" onclick="filtrarDia(5, this)">Dia 5</button>
+        <button class="btn-dia" onclick="filtrarDia(6, this)">Dia 6</button>
+        <button class="btn-dia" onclick="filtrarDia(7, this)">Dia 7</button>
+        <button class="btn-dia" onclick="filtrarDia(8, this)">Dia 8</button>
+        <button class="btn-dia" onclick="filtrarDia(9, this)">Dia 9</button>
+        <button class="btn-dia" onclick="filtrarDia(10, this)">Dia 10</button>
+      </div>
+    </div>
     <div class="card">
       <h3>Dia 1 (07/02 — Segunda) — Embarque em Belo Horizonte</h3>
       <p>Voo noturno de Confins (<a class="link mapa-link" data-local="Aeroporto Internacional de Belo Horizonte Confins" href="#">Mapa CNF</a>) para Lisboa (<a class="link mapa-link" data-local="Aeroporto Humberto Delgado Lisboa" href="#">Mapa LIS</a>). Leve casaco corta-vento impermeável e cachecol na mochila pessoal.</p>
@@ -508,6 +524,48 @@
     });
 
   });
+</script>
+<style>
+  .btn-dia { border: 1px solid #b6c6d6; background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .btn-dia.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  #roteiro .card[data-dia] h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
+  #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
+  #roteiro .card[data-dia].recolhido > :not(h3) { display: none; }
+</style>
+
+<script>
+  // Numera automaticamente os 10 cards de dias e ativa o clique para recolher
+  var cardsDias = Array.from(document.querySelectorAll('#roteiro .card')).filter(function(card) {
+    return card.querySelector('h3');
+  });
+
+  cardsDias.forEach(function(card, idx) {
+    var numDia = idx + 1;
+    card.setAttribute('data-dia', numDia);
+    var titulo = card.querySelector('h3');
+    titulo.title = 'Clique para esconder ou mostrar este dia';
+    titulo.addEventListener('click', function() {
+      card.classList.toggle('recolhido');
+    });
+  });
+
+  // Filtra para exibir apenas o dia selecionado (ex: Dia 10) ou todos
+  function filtrarDia(dia, btn) {
+    document.querySelectorAll('.btn-dia').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    if (btn) btn.classList.add('active');
+
+    cardsDias.forEach(function(card) {
+      if (dia === 'todos' || card.getAttribute('data-dia') == dia) {
+        card.style.display = 'block';
+        if (dia !== 'todos') card.classList.remove('recolhido');
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
 </script>
 </body>
 </html>
