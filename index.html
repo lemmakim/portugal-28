@@ -567,6 +567,47 @@
     });
   }
 </script>
+
+<script>
+  // Cria botão que gera arquivo de agenda (.ics) compatível com Google Agenda, iPhone e Outlook
+  const checklistCard = document.querySelector('#checklist .card');
+  if (checklistCard) {
+    const agendaBox = document.createElement('div');
+    agendaBox.style.marginTop = '16px';
+    agendaBox.innerHTML = '<button class="btn" style="background:#0f4c81; border:none; cursor:pointer;" onclick="baixarLembreteAgenda()">📅 Adicionar Lembrete na Agenda (15/03/2027)</button>';
+    checklistCard.appendChild(agendaBox);
+  }
+
+  function baixarLembreteAgenda() {
+    const conteudoICS = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Roteiro Portugal 2028//PT',
+      'BEGIN:VEVENT',
+      'DTSTART:20270315T120000Z',
+      'DTEND:20270315T130000Z',
+      'SUMMARY:Portugal 2028: Abertura Passagens CNF-LIS e Hoteis',
+      'DESCRIPTION:Viagem: 07 a 16/02/2028 (Lucas e Shayene).\\n1. Pesquisar voos CNF-LIS (mala de bordo).\\n2. Reservar hoteis com cancelamento gratis: Next Level Lisbon (08-12/02), ZERO Box Coimbra (12-14/02) e B&B Massarelos Porto (14-17/02).',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT30M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Lembrete Portugal 2028',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([conteudoICS], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'lembrete-portugal-2028.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+</script>
+
+
 </body>
 </html>
 
