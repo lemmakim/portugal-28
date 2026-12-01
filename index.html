@@ -44,6 +44,13 @@
   #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
   #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
   #roteiro .card[data-dia].recolhido > :not(h3):not(.resumo-local) { display: none; }
+  #dicas .card h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; margin: 0; }
+  #dicas .card h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
+  #dicas .card.recolhido h3::after { content: "▶"; }
+  #dicas .card.recolhido > :not(h3) { display: none; }
+  .diario-input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.92rem; margin-bottom: 10px; }
+  .gasto-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .gasto-row input, .gasto-row select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
 </style>
 </head>
 <body>
