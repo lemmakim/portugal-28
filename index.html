@@ -522,22 +522,28 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function() {
-    var baseBusca = ['https:/', '://google.com', 'maps', 'search', '?api=1&query='].join('/');
-    var baseRota = ['https:/', '://google.com', 'maps', 'dir', '?api=1&origin='].join('/');
+   document.addEventListener('DOMContentLoaded', function() {
+    var s = String.fromCharCode(47); // '/'
+    var q = String.fromCharCode(63); // '?'
+    var e = String.fromCharCode(38); // '&'
+    var dominio = 'https:' + s + s + 'www.google.com' + s + 'maps' + s;
 
     document.querySelectorAll('.mapa-link').forEach(function(btn) {
       var local = encodeURIComponent(btn.getAttribute('data-local'));
-      btn.href = baseBusca + local;
-      btn.target = '_blank';
+      var urlFinal = dominio + 'search' + s + q + 'api=1' + e + 'query=' + local;
+      btn.setAttribute('href', urlFinal);
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
     });
 
     document.querySelectorAll('.rota-link').forEach(function(btn) {
       var orig = encodeURIComponent(btn.getAttribute('data-origem'));
       var dest = encodeURIComponent(btn.getAttribute('data-destino'));
       var pts = encodeURIComponent(btn.getAttribute('data-pontos'));
-      btn.href = baseRota + orig + '&destination=' + dest + '&waypoints=' + pts + '&travelmode=walking';
-      btn.target = '_blank';
+      var urlRota = dominio + 'dir' + s + q + 'api=1' + e + 'origin=' + orig + e + 'destination=' + dest + e + 'waypoints=' + pts + e + 'travelmode=walking';
+      btn.setAttribute('href', urlRota);
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
     });
 
     var infoLoc = {
