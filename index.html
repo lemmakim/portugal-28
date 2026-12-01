@@ -703,6 +703,54 @@
     renderizarGastos();
 	   
   });
+
+	  var gastosViagem = JSON.parse(localStorage.getItem('portugal_diario_gastos') || '[]');
+
+  function renderizarGastos() {
+    var tbody = document.getElementById('lista-gastos');
+    var totalEl = document.getElementById('total-gastos');
+    if (!tbody || !totalEl) return;
+
+    tbody.innerHTML = '';
+    var soma = 0;
+
+    gastosViagem.forEach(function(item, idx) {
+      soma += parseFloat(item.valor || 0);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + item.dia + '</td>' +
+        '<td>' + item.desc + '</td>' +
+        '<td>€ ' + parseFloat(item.valor).toFixed(2).replace('.', ',') + '</td>' +
+        '<td><button onclick="removerGasto(' + idx + ')" style="background:#c8102e; color:#fff; border:none; border-radius:4px; padding:3px 8px; cursor:pointer; font-size:0.8rem;">X</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    totalEl.textContent = '€ ' + soma.toFixed(2).replace('.', ',');
+  }
+
+  function adicionarGasto() {
+    var dia = document.getElementById('gasto-dia').value;
+    var desc = document.getElementById('gasto-desc').value.trim();
+    var valor = parseFloat(document.getElementById('gasto-valor').value);
+
+    if (!desc || isNaN(valor) || valor <= 0) {
+      alert('Preencha a descrição e um valor válido em Euro.');
+      return;
+    }
+
+    gastosViagem.push({ dia: dia, desc: desc, valor: valor });
+    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
+    document.getElementById('gasto-desc').value = '';
+    document.getElementById('gasto-valor').value = '';
+    renderizarGastos();
+  }
+
+  function removerGasto(idx) {
+    gastosViagem.splice(idx, 1);
+    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
+    renderizarGastos();
+  }
+	
 </script>
 </body>
 </html>
