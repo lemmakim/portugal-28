@@ -706,7 +706,7 @@
     <div id="modal-titulo" class="modal-titulo"></div>
     <button onclick="fecharModalFoto()">Fechar Foto</button>
   </div>
-</div>	
+</div>
 </main>
 
 <style>
@@ -806,10 +806,11 @@
 
   // 4. INICIALIZAÇÃO DA PÁGINA
   document.addEventListener('DOMContentLoaded', function() {
-    var s = String.fromCharCode(47);
+   var s = String.fromCharCode(47);
     var q = String.fromCharCode(63);
     var e = String.fromCharCode(38);
-    var dominioMaps = 'https:' + s + s + '://google.com' + s + 'maps' + s;
+    var gHost = ['www', 'google', 'com'].join('.');
+    var dominioMaps = 'https:' + s + s + gHost + s + 'maps' + s;
 
     document.querySelectorAll('.mapa-link').forEach(function(btn) {
       var local = encodeURIComponent(btn.getAttribute('data-local'));
