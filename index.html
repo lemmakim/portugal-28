@@ -5,52 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roteiro Portugal - 07 a 16 de Fevereiro de 2028</title>
 <style>
-  :root { --primary: #0f4c81; --accent: #c8102e; --bg: #f4f6f9; --card: #ffffff; --text: #222; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.55; }
-  header { background: linear-gradient(135deg, var(--primary), #1b6ca8); color: #fff; padding: 24px 16px; text-align: center; }
-  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
-  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: #fff; padding: 12px; position: sticky; top: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.08); z-index: 10; }
-  nav button { border: 1px solid #d0d7de; background: #fff; color: var(--primary); padding: 8px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-  nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  main { max-width: 960px; margin: 20px auto; padding: 0 16px 60px; }
+  :root {
+    --primary: #1b4b82;     /* Azul Cobalto Azulejo */
+    --primary-dark: #12345a;
+    --accent: #c85a32;      /* Terracota Telhados de Lisboa */
+    --olive: #2d6a4f;       /* Verde Portugal */
+    --gold: #d4a359;        /* Dourado Pastel de Nata */
+    --bg: #ffffff;          /* Fundo 100% Branco */
+    --card: #ffffff;
+    --border: #d6e2f0;
+    --text: #1e293b;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  /* Cabeçalho inspirado em Azulejo Português sobre branco */
+  header {
+    background: #ffffff;
+    color: var(--primary);
+    padding: 28px 16px 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--primary);
+    background-image: radial-gradient(#e6eff8 1.2px, transparent 1.2px), radial-gradient(#e6eff8 1.2px, #ffffff 1.2px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0 0 6px;
+    font-size: 1.8rem;
+    color: var(--primary);
+    letter-spacing: -0.3px;
+  }
+  header p {
+    margin: 0;
+    color: #475569;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  /* Barra de Abas */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(27, 75, 130, 0.06);
+    z-index: 10;
+  }
+  nav button {
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+  }
+  nav button:hover {
+    border-color: var(--primary);
+    background: #f4f8fc;
+  }
+  nav button.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
   .tab { display: none; }
   .tab.active { display: block; }
-  .card { background: var(--card); border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-  h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid #e6ecf2; padding-bottom: 8px; font-size: 1.25rem; }
-  h3 { margin: 0 0 8px; color: #111; font-size: 1.1rem; }
+  /* Cards em Branco Puro com moldura de Azulejo */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(27, 75, 130, 0.04);
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--primary);
+    margin-top: 0;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 8px;
+    font-size: 1.3rem;
+  }
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0 0 8px;
+    color: var(--primary-dark);
+    font-size: 1.12rem;
+  }
   table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-  th, td { padding: 10px 8px; border-bottom: 1px solid #e6ecf2; text-align: left; }
-  th { background: #f0f4f8; color: var(--primary); }
-  .total-row { font-weight: bold; background: #e8f1fa; }
-  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-  .sol { background: #fff4d6; color: #8a5300; }
-  .chuva { background: #e0f0ff; color: #004c99; }
-  .food { background: #eaf7ed; color: #146c2e; }
-  .city-tag { background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f4f8fc; color: var(--primary); font-weight: 700; }
+  .total-row { font-weight: bold; background: #edf4fb; color: var(--primary-dark); }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+  .sol { background: #fef6e4; color: #92580c; border: 1px solid #f5dfb0; }
+  .chuva { background: #edf4fb; color: var(--primary); border: 1px solid #c6daf0; }
+  .food { background: #eef7f2; color: var(--olive); border: 1px solid #c3e2d1; }
+  .city-tag { background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
   .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  a.btn { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
-  a.btn.map { background: #2e7d32; }
+  a.btn { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+  a.btn.map { background: var(--olive); }
   a.link { color: var(--primary); font-weight: 600; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
-  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
-  .check-item input { transform: scale(1.25); margin-top: 4px; }
-  .btn-dia { border: 1px solid #b6c6d6; background: #fff; color: var(--primary); padding: 5px 10px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .check-item input { transform: scale(1.25); margin-top: 4px; accent-color: var(--primary); }
+
+  /* Filtro e recolhimento dos cards */
+  .btn-dia { border: 1px solid var(--border); background: #fff; color: var(--primary); padding: 5px 11px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
   .btn-dia.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .resumo-local { font-size: 0.86rem; color: #444; background: #f8fafc; padding: 6px 10px; border-left: 3px solid var(--primary); border-radius: 4px; margin: 6px 0 0; }
-  #roteiro .card[data-dia] h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
-  #roteiro .card[data-dia] h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
-  #roteiro .card[data-dia].recolhido h3::after { content: "▶"; }
+  .resumo-local { font-size: 0.86rem; color: #334155; background: #f8fbff; padding: 7px 10px; border-left: 3px solid var(--accent); border-radius: 4px; margin: 6px 0 0; }
+  #roteiro .card[data-dia] h3, #dicas .card h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  #roteiro .card[data-dia] h3::after, #dicas .card h3::after { content: "▼"; font-size: 0.75rem; color: var(--primary); }
+  #roteiro .card[data-dia].recolhido h3::after, #dicas .card.recolhido h3::after { content: "▶"; }
   #roteiro .card[data-dia].recolhido > :not(h3):not(.resumo-local) { display: none; }
-  #dicas .card h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; margin: 0; }
-  #dicas .card h3::after { content: "▼"; font-size: 0.75rem; color: #666; }
-  #dicas .card.recolhido h3::after { content: "▶"; }
   #dicas .card.recolhido > :not(h3) { display: none; }
-  .diario-input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.92rem; margin-bottom: 10px; }
+  .diario-input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.92rem; margin-bottom: 10px; }
   .gasto-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .gasto-row input, .gasto-row select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+  .gasto-row input, .gasto-row select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+
+  /* Sistema Híbrido de Fotos (Hover Desktop + Modal Toque Mobile) */
+  .foto-trigger {
+    border-bottom: 1.5px dashed var(--accent);
+    color: var(--primary-dark);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .foto-trigger:hover { background: #fef6e4; }
+  .foto-trigger::after { content: " 📷"; font-size: 0.8em; }
+
+  #foto-tooltip {
+    position: fixed;
+    display: none;
+    z-index: 999;
+    width: 270px;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 10px 25px rgba(27, 75, 130, 0.22);
+    pointer-events: none;
+  }
+  #foto-tooltip img { width: 100%; height: 170px; object-fit: cover; border-radius: 6px; display: block; background: #f1f5f9; }
+  #foto-tooltip .legenda { font-size: 0.8rem; font-weight: 600; color: var(--primary); margin-top: 6px; text-align: center; }
+
+  #foto-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #foto-modal .modal-box {
+    background: #ffffff;
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    max-width: 440px;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  }
+  #foto-modal img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; background: #f1f5f9; }
+  #foto-modal .modal-titulo { font-family: Georgia, serif; font-size: 1.05rem; font-weight: bold; color: var(--primary); margin: 10px 0; }
+  #foto-modal button { background: var(--accent); color: #fff; border: none; padding: 8px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -749,9 +892,152 @@
     gastosViagem.splice(idx, 1);
     localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
     renderizarGastos();
+ 
+      // Sistema Híbrido de Imagens via API da Wikimedia Commons (Sob Demanda)
+    var locaisComFoto = {
+      "Praça do Comércio": "Praça do Comércio Lisbon",
+      "Elevador de Santa Justa": "Santa Justa Lift Lisbon",
+      "Convento do Carmo": "Convento do Carmo Lisbon",
+      "Jardim da Estrela": "Jardim da Estrela Lisbon",
+      "Cristo Rei": "Santuário Nacional de Cristo Rei",
+      "Padrão dos Descobrimentos": "Padrão dos Descobrimentos",
+      "Torre de Belém": "Belém Tower",
+      "Mosteiro dos Jerónimos": "Jerónimos Monastery",
+      "Palácio Marquês de Fronteira": "Palácio dos Marqueses de Fronteira",
+      "LX Factory": "LX Factory Lisbon",
+      "Miradouro da Senhora do Monte": "Miradouro da Senhora do Monte",
+      "Miradouro de Santa Luzia": "Miradouro de Santa Luzia Lisbon",
+      "Castelo de São Jorge": "Castle of São Jorge Lisbon",
+      "Museu Nacional do Azulejo": "Museu Nacional do Azulejo",
+      "Sé de Lisboa": "Lisbon Cathedral",
+      "Panteão Nacional": "National Pantheon Lisbon",
+      "Quinta da Regaleira": "Quinta da Regaleira",
+      "Cabo da Roca": "Cabo da Roca",
+      "Azenhas do Mar": "Azenhas do Mar",
+      "Palácio Nacional de Sintra": "Palácio Nacional de Sintra",
+      "Palácio da Pena": "Pena Palace",
+      "Jardim Botânico": "Jardim Botânico da Universidade de Coimbra",
+      "Ponte Pedro e Inês": "Ponte Pedro e Inês Coimbra",
+      "Quinta das Lágrimas": "Quinta das Lágrimas",
+      "Universidade de Coimbra": "Universidade de Coimbra Paço das Escolas",
+      "Biblioteca Joanina": "Biblioteca Joanina",
+      "Mata Nacional do Bussaco": "Palace Hotel do Buçaco",
+      "Mosteiro de Santa Cruz": "Mosteiro de Santa Cruz Coimbra",
+      "Sé Velha": "Old Cathedral of Coimbra",
+      "Foz do Douro": "Foz do Douro Porto",
+      "Estação São Bento": "São Bento railway station",
+      "Livraria Lello": "Livraria Lello",
+      "Palácio da Bolsa": "Palácio da Bolsa",
+      "Jardim do Morro": "Jardim do Morro Vila Nova de Gaia",
+      "Igreja de São Francisco": "Igreja de São Francisco Porto",
+      "Cais da Ribeira": "Ribeira Porto",
+      "Ponte Luís I": "Dom Luís I Bridge",
+      "Mercado do Bolhão": "Mercado do Bolhão",
+      "Café Majestic": "Café Majestic Porto"
+    };
+
+    var cacheFotos = {};
+    var tooltip = document.getElementById('foto-tooltip');
+    var tooltipImg = document.getElementById('tooltip-img');
+    var tooltipLeg = document.getElementById('tooltip-legenda');
+
+    function buscarFotoWikimedia(termoBusca, callback) {
+      if (cacheFotos[termoBusca]) {
+        callback(cacheFotos[termoBusca]);
+        return;
+      }
+      var s = String.fromCharCode(47);
+      var q = String.fromCharCode(63);
+      var e = String.fromCharCode(38);
+      var apiUrl = 'https:' + s + s + 'commons.wikimedia.org' + s + 'w' + s + 'api.php' + q +
+        'action=query' + e + 'generator=search' + e + 'gsrsearch=filetype:bitmap ' + encodeURIComponent(termoBusca) +
+        e + 'gsrnamespace=6' + e + 'gsrlimit=1' + e + 'prop=imageinfo' + e + 'iiprop=url' + e + 'iiurlwidth=480' +
+        e + 'format=json' + e + 'origin=*';
+
+      fetch(apiUrl)
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data.query && data.query.pages) {
+            var pages = Object.values(data.query.pages);
+            if (pages[0] && pages[0].imageinfo && pages[0].imageinfo[0]) {
+              var thumb = pages[0].imageinfo[0].thumburl || pages[0].imageinfo[0].url;
+              cacheFotos[termoBusca] = thumb;
+              callback(thumb);
+            }
+          }
+        })
+        .catch(function() {});
+    }
+
+    // Ativa o gatilho nos <strong> dentro da aba Roteiro
+    document.querySelectorAll('#roteiro strong').forEach(function(el) {
+      var nome = el.textContent.trim();
+      if (locaisComFoto[nome]) {
+        el.classList.add('foto-trigger');
+        el.title = 'Passe o mouse ou toque para ver foto';
+        var termo = locaisComFoto[nome];
+
+        // Desktop: Hover
+        el.addEventListener('mouseenter', function(ev) {
+          if (window.innerWidth <= 768) return;
+          tooltipLeg.textContent = nome + ' (Carregando...)';
+          tooltipImg.src = '';
+          tooltip.style.display = 'block';
+          buscarFotoWikimedia(termo, function(url) {
+            tooltipImg.src = url;
+            tooltipLeg.textContent = nome;
+          });
+        });
+
+        el.addEventListener('mousemove', function(ev) {
+          if (tooltip.style.display === 'block') {
+            var x = Math.min(ev.clientX + 16, window.innerWidth - 290);
+            var y = Math.min(ev.clientY + 16, window.innerHeight - 220);
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+          }
+        });
+
+        el.addEventListener('mouseleave', function() {
+          tooltip.style.display = 'none';
+        });
+
+        // Mobile & Clique: Modal
+        el.addEventListener('click', function(ev) {
+          ev.stopPropagation();
+          tooltip.style.display = 'none';
+          var modal = document.getElementById('foto-modal');
+          var mImg = document.getElementById('modal-img');
+          var mTit = document.getElementById('modal-titulo');
+          mTit.textContent = nome + ' (Carregando foto...)';
+          mImg.src = '';
+          modal.style.display = 'flex';
+          buscarFotoWikimedia(termo, function(url) {
+            mImg.src = url;
+            mTit.textContent = nome;
+          });
+        });
+      }
+    });
+  }
+  function fecharModalFoto() {
+    document.getElementById('foto-modal').style.display = 'none';
   }
 	
 </script>
+	<!-- ELEMENTOS VISUAIS PARA EXIBIR FOTOS (HOVER + TOQUE) -->
+<div id="foto-tooltip">
+  <img id="tooltip-img" src="" alt="Prévia do local">
+  <div id="tooltip-legenda" class="legenda"></div>
+</div>
+
+<div id="foto-modal" onclick="fecharModalFoto()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <img id="modal-img" src="" alt="Foto do monumento">
+    <div id="modal-titulo" class="modal-titulo"></div>
+    <button onclick="fecharModalFoto()">Fechar Foto</button>
+  </div>
+</div>
 </body>
 </html>
 
