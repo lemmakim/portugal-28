@@ -694,6 +694,19 @@
     </div>
   </section>
 
+<!-- ELEMENTOS VISUAIS PARA EXIBIR FOTOS (HOVER + TOQUE) -->
+<div id="foto-tooltip">
+  <img id="tooltip-img" src="" alt="Prévia do local">
+  <div id="tooltip-legenda" class="legenda"></div>
+</div>
+
+<div id="foto-modal" onclick="fecharModalFoto()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <img id="modal-img" src="" alt="Foto do monumento">
+    <div id="modal-titulo" class="modal-titulo"></div>
+    <button onclick="fecharModalFoto()">Fechar Foto</button>
+  </div>
+	
 </main>
 
 <style>
@@ -708,7 +721,9 @@
 </div>
 </section>
 </main>
-<script>
+
+	<script>
+  // 1. NAVEGAÇÃO ENTRE ABAS
   function openTab(tabId, btn) {
     document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
     document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
@@ -717,6 +732,7 @@
     if (btn) btn.classList.add('active');
   }
 
+  // 2. FILTRO E RECOLHIMENTO DOS 10 DIAS
   var cardsDias = Array.from(document.querySelectorAll('#roteiro .card')).filter(function(card) {
     return card.querySelector('h3');
   });
@@ -735,16 +751,69 @@
     });
   }
 
-   document.addEventListener('DOMContentLoaded', function() {
-    var s = String.fromCharCode(47); // '/'
-    var q = String.fromCharCode(63); // '?'
-    var e = String.fromCharCode(38); // '&'
-    var dominio = 'https:' + s + s + 'www.google.com' + s + 'maps' + s;
+  // 3. DIÁRIO DE BORDO (GASTOS EM EURO)
+  var gastosViagem = JSON.parse(localStorage.getItem('portugal_diario_gastos') || '[]');
+
+  function renderizarGastos() {
+    var tbody = document.getElementById('lista-gastos');
+    var totalEl = document.getElementById('total-gastos');
+    if (!tbody || !totalEl) return;
+
+    tbody.innerHTML = '';
+    var soma = 0;
+
+    gastosViagem.forEach(function(item, idx) {
+      soma += parseFloat(item.valor || 0);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + item.dia + '</td>' +
+        '<td>' + item.desc + '</td>' +
+        '<td>€ ' + parseFloat(item.valor).toFixed(2).replace('.', ',') + '</td>' +
+        '<td><button onclick="removerGasto(' + idx + ')" style="background:#c85a32; color:#fff; border:none; border-radius:4px; padding:3px 8px; cursor:pointer; font-size:0.8rem;">X</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    totalEl.textContent = '€ ' + soma.toFixed(2).replace('.', ',');
+  }
+
+  function adicionarGasto() {
+    var dia = document.getElementById('gasto-dia').value;
+    var desc = document.getElementById('gasto-desc').value.trim();
+    var valor = parseFloat(document.getElementById('gasto-valor').value);
+
+    if (!desc || isNaN(valor) || valor <= 0) {
+      alert('Preencha a descrição e um valor válido em Euro.');
+      return;
+    }
+
+    gastosViagem.push({ dia: dia, desc: desc, valor: valor });
+    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
+    document.getElementById('gasto-desc').value = '';
+    document.getElementById('gasto-valor').value = '';
+    renderizarGastos();
+  }
+
+  function removerGasto(idx) {
+    gastosViagem.splice(idx, 1);
+    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
+    renderizarGastos();
+  }
+
+  function fecharModalFoto() {
+    var modal = document.getElementById('foto-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  // 4. INICIALIZAÇÃO DA PÁGINA
+  document.addEventListener('DOMContentLoaded', function() {
+    var s = String.fromCharCode(47);
+    var q = String.fromCharCode(63);
+    var e = String.fromCharCode(38);
+    var dominioMaps = 'https:' + s + s + '://google.com' + s + 'maps' + s;
 
     document.querySelectorAll('.mapa-link').forEach(function(btn) {
       var local = encodeURIComponent(btn.getAttribute('data-local'));
-      var urlFinal = dominio + 'search' + s + q + 'api=1' + e + 'query=' + local;
-      btn.setAttribute('href', urlFinal);
+      btn.setAttribute('href', dominioMaps + 'search' + s + q + 'api=1' + e + 'query=' + local);
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
     });
@@ -753,12 +822,11 @@
       var orig = encodeURIComponent(btn.getAttribute('data-origem'));
       var dest = encodeURIComponent(btn.getAttribute('data-destino'));
       var pts = encodeURIComponent(btn.getAttribute('data-pontos'));
-      var urlRota = dominio + 'dir' + s + q + 'api=1' + e + 'origin=' + orig + e + 'destination=' + dest + e + 'waypoints=' + pts + e + 'travelmode=walking';
-      btn.setAttribute('href', urlRota);
+      btn.setAttribute('href', dominioMaps + 'dir' + s + q + 'api=1' + e + 'origin=' + orig + e + 'destination=' + dest + e + 'waypoints=' + pts + e + 'travelmode=walking');
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
     });
-
+    // B. Faixa de Localização e Recolhimento dos 10 Dias
     var infoLoc = {
       1: "🛫 Embarque: Aeroporto de Confins (CNF) | 🌙 Pernoite: A bordo (Voo Noturno)",
       2: "🏨 Base: Next Level Lisbon (Metrô Picoas) | 🚇 Transp.: Metrô Linha Azul/Verde + Balsa Cacilhas",
@@ -788,6 +856,17 @@
       });
     });
 
+    // C. Cards Expansíveis em Dicas Essenciais
+    document.querySelectorAll('#dicas .card').forEach(function(card) {
+      var titulo = card.querySelector('h3');
+      if (titulo) {
+        titulo.addEventListener('click', function() {
+          card.classList.toggle('recolhido');
+        });
+      }
+    });
+
+    // D. Salvamento Automático de Checkboxes (Checklist + Poupança)
     document.querySelectorAll('input[type="checkbox"]').forEach(function(box, index) {
       if (localStorage.getItem('portugal_check_' + index) === 'true') box.checked = true;
       box.addEventListener('change', function() {
@@ -795,6 +874,7 @@
       });
     });
 
+    // E. Botões de Agenda (.ics) no Checklist
     var checklistCard = document.querySelector('#checklist .card');
     if (checklistCard) {
       var agendaBox = document.createElement('div');
@@ -813,8 +893,8 @@
       var linkVoos = criarLinkICS('20270315T120000Z', '20270315T130000Z', 'Portugal 2028: Voos CNF-LIS e Hoteis', 'Viagem 07 a 16/02/2028 (Lucas e Shayene). Pesquisar voos CNF-LIS (mala de bordo) e reservar hotéis com cancelamento grátis.');
       var linkTrens = criarLinkICS('20280105T120000Z', '20280105T130000Z', 'Portugal 2028: Trens CP e Ingressos', 'Comprar trens no site da CP (Bilhete Promo) e reservar ingressos: Jeronimos, Pena, Joanina e Lello.');
 
-      var st1 = 'display:inline-block; background:#0f4c81; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
-      var st2 = 'display:inline-block; background:#2e7d32; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
+      var st1 = 'display:inline-block; background:#1b4b82; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
+      var st2 = 'display:inline-block; background:#2d6a4f; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:6px; font-size:0.92rem; font-weight:600;';
 
       agendaBox.innerHTML =
         '<a style="' + st1 + '" href="' + linkVoos + '" download="lembrete-voos-hoteis-2028.ics">📅 Lembrete Voos e Hotéis (15/03/2027)</a>' +
@@ -823,80 +903,19 @@
       checklistCard.appendChild(agendaBox);
     }
 
-	       // Ativa abre/fecha nos cards da aba Dicas Essenciais
-    document.querySelectorAll('#dicas .card').forEach(function(card) {
-      var titulo = card.querySelector('h3');
-      if (titulo) {
-        titulo.addEventListener('click', function() {
-          card.classList.toggle('recolhido');
-        });
-      }
-    });
-
-    // Diário de Bordo: Carrega anotações e gastos salvos
+    // F. Diário de Bordo (Notas e Gastos)
     var campoNotas = document.getElementById('notas-diario');
     var statusSalvo = document.getElementById('status-salvamento');
     if (campoNotas) {
       campoNotas.value = localStorage.getItem('portugal_diario_notas') || '';
       campoNotas.addEventListener('input', function() {
         localStorage.setItem('portugal_diario_notas', campoNotas.value);
-        statusSalvo.textContent = '✓ Salvo automaticamente no navegador';
+        if (statusSalvo) statusSalvo.textContent = '✓ Salvo automaticamente no navegador';
       });
     }
     renderizarGastos();
-	   
-  });
 
-	  var gastosViagem = JSON.parse(localStorage.getItem('portugal_diario_gastos') || '[]');
-
-  function renderizarGastos() {
-    var tbody = document.getElementById('lista-gastos');
-    var totalEl = document.getElementById('total-gastos');
-    if (!tbody || !totalEl) return;
-
-    tbody.innerHTML = '';
-    var soma = 0;
-
-    gastosViagem.forEach(function(item, idx) {
-      soma += parseFloat(item.valor || 0);
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td>' + item.dia + '</td>' +
-        '<td>' + item.desc + '</td>' +
-        '<td>€ ' + parseFloat(item.valor).toFixed(2).replace('.', ',') + '</td>' +
-        '<td><button onclick="removerGasto(' + idx + ')" style="background:#c8102e; color:#fff; border:none; border-radius:4px; padding:3px 8px; cursor:pointer; font-size:0.8rem;">X</button></td>';
-      tbody.appendChild(tr);
-    });
-
-    totalEl.textContent = '€ ' + soma.toFixed(2).replace('.', ',');
-  }
-
-  function adicionarGasto() {
-    var dia = document.getElementById('gasto-dia').value;
-    var desc = document.getElementById('gasto-desc').value.trim();
-    var valor = parseFloat(document.getElementById('gasto-valor').value);
-
-    if (!desc || isNaN(valor) || valor <= 0) {
-      alert('Preencha a descrição e um valor válido em Euro.');
-      return;
-    }
-
-    gastosViagem.push({ dia: dia, desc: desc, valor: valor });
-    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
-    document.getElementById('gasto-desc').value = '';
-    document.getElementById('gasto-valor').value = '';
-    renderizarGastos();
-  }
-
-  function removerGasto(idx) {
-    gastosViagem.splice(idx, 1);
-    localStorage.setItem('portugal_diario_gastos', JSON.stringify(gastosViagem));
-    renderizarGastos();
- 
-      // Sistema Híbrido de Imagens via API da Wikimedia Commons (Sob Demanda)
-    <script>
-		
-  (function() {
+	      // G. Fotos via API da Wikimedia Commons (Hover Desktop + Modal Toque Mobile)
     var locaisComFoto = {
       "Praça do Comércio": "Praça do Comércio Lisbon",
       "Elevador de Santa Justa": "Santa Justa Lift Lisbon",
@@ -949,9 +968,6 @@
         callback(cacheFotos[termoBusca]);
         return;
       }
-      var s = String.fromCharCode(47);
-      var q = String.fromCharCode(63);
-      var e = String.fromCharCode(38);
       var host = ['commons', 'wikimedia', 'org'].join('.');
       var apiUrl = 'https:' + s + s + host + s + 'w' + s + 'api.php' + q +
         'action=query' + e + 'generator=search' + e + 'gsrsearch=filetype:bitmap ' + encodeURIComponent(termoBusca) +
@@ -981,7 +997,7 @@
         var termo = locaisComFoto[nome];
 
         el.addEventListener('mouseenter', function() {
-          if (window.innerWidth <= 768) return;
+          if (window.innerWidth <= 768 || !tooltip) return;
           tooltipLeg.textContent = nome + ' (Carregando...)';
           tooltipImg.src = '';
           tooltip.style.display = 'block';
@@ -992,7 +1008,7 @@
         });
 
         el.addEventListener('mousemove', function(ev) {
-          if (tooltip.style.display === 'block') {
+          if (tooltip && tooltip.style.display === 'block') {
             var x = Math.min(ev.clientX + 16, window.innerWidth - 290);
             var y = Math.min(ev.clientY + 16, window.innerHeight - 220);
             tooltip.style.left = x + 'px';
@@ -1001,102 +1017,32 @@
         });
 
         el.addEventListener('mouseleave', function() {
-          tooltip.style.display = 'none';
+          if (tooltip) tooltip.style.display = 'none';
         });
 
         el.addEventListener('click', function(ev) {
           ev.stopPropagation();
-          tooltip.style.display = 'none';
+          if (tooltip) tooltip.style.display = 'none';
           var modal = document.getElementById('foto-modal');
           var mImg = document.getElementById('modal-img');
           var mTit = document.getElementById('modal-titulo');
-          mTit.textContent = nome + ' (Carregando foto...)';
-          mImg.src = '';
-          modal.style.display = 'flex';
-          buscarFotoWikimedia(termo, function(url) {
-            mImg.src = url;
-            mTit.textContent = nome;
-          });
-        });
-      }
-    });
-  })();
-
-  function fecharModalFoto() {
-    document.getElementById('foto-modal').style.display = 'none';
-  }
-
-    // Ativa o gatilho nos <strong> dentro da aba Roteiro
-    document.querySelectorAll('#roteiro strong').forEach(function(el) {
-      var nome = el.textContent.trim();
-      if (locaisComFoto[nome]) {
-        el.classList.add('foto-trigger');
-        el.title = 'Passe o mouse ou toque para ver foto';
-        var termo = locaisComFoto[nome];
-
-        // Desktop: Hover
-        el.addEventListener('mouseenter', function(ev) {
-          if (window.innerWidth <= 768) return;
-          tooltipLeg.textContent = nome + ' (Carregando...)';
-          tooltipImg.src = '';
-          tooltip.style.display = 'block';
-          buscarFotoWikimedia(termo, function(url) {
-            tooltipImg.src = url;
-            tooltipLeg.textContent = nome;
-          });
-        });
-
-        el.addEventListener('mousemove', function(ev) {
-          if (tooltip.style.display === 'block') {
-            var x = Math.min(ev.clientX + 16, window.innerWidth - 290);
-            var y = Math.min(ev.clientY + 16, window.innerHeight - 220);
-            tooltip.style.left = x + 'px';
-            tooltip.style.top = y + 'px';
+          if (modal && mImg && mTit) {
+            mTit.textContent = nome + ' (Carregando foto...)';
+            mImg.src = '';
+            modal.style.display = 'flex';
+            buscarFotoWikimedia(termo, function(url) {
+              mImg.src = url;
+              mTit.textContent = nome;
+            });
           }
         });
-
-        el.addEventListener('mouseleave', function() {
-          tooltip.style.display = 'none';
-        });
-
-        // Mobile & Clique: Modal
-        el.addEventListener('click', function(ev) {
-          ev.stopPropagation();
-          tooltip.style.display = 'none';
-          var modal = document.getElementById('foto-modal');
-          var mImg = document.getElementById('modal-img');
-          var mTit = document.getElementById('modal-titulo');
-          mTit.textContent = nome + ' (Carregando foto...)';
-          mImg.src = '';
-          modal.style.display = 'flex';
-          buscarFotoWikimedia(termo, function(url) {
-            mImg.src = url;
-            mTit.textContent = nome;
-          });
-        });
       }
     });
-  }
-  function fecharModalFoto() {
-    document.getElementById('foto-modal').style.display = 'none';
-  }
-	
+  });
 </script>
-	<!-- ELEMENTOS VISUAIS PARA EXIBIR FOTOS (HOVER + TOQUE) -->
-<div id="foto-tooltip">
-  <img id="tooltip-img" src="" alt="Prévia do local">
-  <div id="tooltip-legenda" class="legenda"></div>
-</div>
-
-<div id="foto-modal" onclick="fecharModalFoto()">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <img id="modal-img" src="" alt="Foto do monumento">
-    <div id="modal-titulo" class="modal-titulo"></div>
-    <button onclick="fecharModalFoto()">Fechar Foto</button>
-  </div>
-</div>
 </body>
 </html>
+
 
 
     
