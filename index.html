@@ -894,6 +894,9 @@
     renderizarGastos();
  
       // Sistema Híbrido de Imagens via API da Wikimedia Commons (Sob Demanda)
+    <script>
+		
+  (function() {
     var locaisComFoto = {
       "Praça do Comércio": "Praça do Comércio Lisbon",
       "Elevador de Santa Justa": "Santa Justa Lift Lisbon",
@@ -949,7 +952,8 @@
       var s = String.fromCharCode(47);
       var q = String.fromCharCode(63);
       var e = String.fromCharCode(38);
-      var apiUrl = 'https:' + s + s + 'commons.wikimedia.org' + s + 'w' + s + 'api.php' + q +
+      var host = ['commons', 'wikimedia', 'org'].join('.');
+      var apiUrl = 'https:' + s + s + host + s + 'w' + s + 'api.php' + q +
         'action=query' + e + 'generator=search' + e + 'gsrsearch=filetype:bitmap ' + encodeURIComponent(termoBusca) +
         e + 'gsrnamespace=6' + e + 'gsrlimit=1' + e + 'prop=imageinfo' + e + 'iiprop=url' + e + 'iiurlwidth=480' +
         e + 'format=json' + e + 'origin=*';
@@ -968,6 +972,59 @@
         })
         .catch(function() {});
     }
+
+    document.querySelectorAll('#roteiro strong').forEach(function(el) {
+      var nome = el.textContent.trim();
+      if (locaisComFoto[nome]) {
+        el.classList.add('foto-trigger');
+        el.title = 'Passe o mouse ou toque para ver foto';
+        var termo = locaisComFoto[nome];
+
+        el.addEventListener('mouseenter', function() {
+          if (window.innerWidth <= 768) return;
+          tooltipLeg.textContent = nome + ' (Carregando...)';
+          tooltipImg.src = '';
+          tooltip.style.display = 'block';
+          buscarFotoWikimedia(termo, function(url) {
+            tooltipImg.src = url;
+            tooltipLeg.textContent = nome;
+          });
+        });
+
+        el.addEventListener('mousemove', function(ev) {
+          if (tooltip.style.display === 'block') {
+            var x = Math.min(ev.clientX + 16, window.innerWidth - 290);
+            var y = Math.min(ev.clientY + 16, window.innerHeight - 220);
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+          }
+        });
+
+        el.addEventListener('mouseleave', function() {
+          tooltip.style.display = 'none';
+        });
+
+        el.addEventListener('click', function(ev) {
+          ev.stopPropagation();
+          tooltip.style.display = 'none';
+          var modal = document.getElementById('foto-modal');
+          var mImg = document.getElementById('modal-img');
+          var mTit = document.getElementById('modal-titulo');
+          mTit.textContent = nome + ' (Carregando foto...)';
+          mImg.src = '';
+          modal.style.display = 'flex';
+          buscarFotoWikimedia(termo, function(url) {
+            mImg.src = url;
+            mTit.textContent = nome;
+          });
+        });
+      }
+    });
+  })();
+
+  function fecharModalFoto() {
+    document.getElementById('foto-modal').style.display = 'none';
+  }
 
     // Ativa o gatilho nos <strong> dentro da aba Roteiro
     document.querySelectorAll('#roteiro strong').forEach(function(el) {
